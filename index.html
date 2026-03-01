@@ -1,1 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Super Aprende">
+<title>Super Aprende — Curso Completo de Lectura</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+body{font-family:'Nunito',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:'Fredoka',sans-serif;border:none;cursor:pointer;transition:all .15s}
+button:active{transform:scale(.95)!important}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#fff3;border-radius:2px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes bounceIn{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes sparkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes capeW{0%,100%{transform:skewX(0) scaleX(1)}50%{transform:skewX(-2deg) scaleX(1.03)}}
+@keyframes blnk{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes confFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.ct{max-width:480px;margin:0 auto;padding:6px 12px 30px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// === HEROES ===
+const H=[
+{n:"Lapizor",pw:"⚡",bc:"#FFD700",ac:"#FFA500",mc:"#FF4500",cc:"#FF6347",gc:"#FF6347",sh:"pointed"},
+{n:"Bombillante",pw:"💡",bc:"#87CEEB",ac:"#5BA8D0",mc:"#1565C0",cc:"#1976D2",gc:"#1565C0",sh:"bulb"},
+{n:"Manzanix",pw:"🍎",bc:"#EF5350",ac:"#C62828",mc:"#2E7D32",cc:"#388E3C",gc:"#2E7D32",sh:"round"},
+{n:"Estrellion",pw:"⭐",bc:"#FFD700",ac:"#FFB300",mc:"#E65100",cc:"#FF6D00",gc:"#E65100",sh:"star"},
+{n:"Librix",pw:"📖",bc:"#7E57C2",ac:"#5E35B1",mc:"#4A148C",cc:"#6A1B9A",gc:"#4A148C",sh:"rect"},
+{n:"Cohetix",pw:"🚀",bc:"#EF5350",ac:"#E53935",mc:"#B71C1C",cc:"#C62828",gc:"#B71C1C",sh:"pointed"},
+{n:"Relojín",pw:"⏰",bc:"#26A69A",ac:"#00897B",mc:"#004D40",cc:"#00695C",gc:"#004D40",sh:"round"},
+{n:"Pincelox",pw:"🎨",bc:"#EC407A",ac:"#C2185B",mc:"#880E4F",cc:"#AD1457",gc:"#880E4F",sh:"pointed"},
+{n:"Coronel",pw:"👑",bc:"#FFC107",ac:"#FFA000",mc:"#E65100",cc:"#FF6F00",gc:"#E65100",sh:"star"},
+{n:"Diamantix",pw:"💎",bc:"#42A5F5",ac:"#1E88E5",mc:"#0D47A1",cc:"#1565C0",gc:"#0D47A1",sh:"star"},
+];
 
+function ST(h,sz){
+  sz=sz||50;const w=sz*.7,ht=sz*.82,es=sz*.12,ps=sz*.05,mh=sz*.15,mw=sz*.56,as=sz*.14,bw=sz*.12,bh=sz*.09,cw=sz*.5,ch=sz*.42;
+  const br={pointed:sz*.4+'px '+sz*.4+'px '+sz*.1+'px '+sz*.1+'px',bulb:'50% 50% 38% 38%',round:'50%',star:'22%',rect:sz*.08+'px'}[h.sh]||'30%';
+  return '<div style="display:inline-flex;flex-direction:column;align-items:center;width:'+sz+'px">'+
+    '<div style="position:relative;width:'+w+'px;height:'+ht+'px;display:flex;flex-direction:column;align-items:center;justify-content:center;'+
+      'background:linear-gradient(145deg,'+h.bc+','+h.ac+');border-radius:'+br+';border:2px solid '+h.ac+'88;box-shadow:0 2px 8px '+h.bc+'40">'+
+      '<div style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:'+cw+'px;height:'+ch+'px;'+
+        'background:linear-gradient(180deg,'+h.cc+','+h.cc+'88);border-radius:0 0 40% 40%;z-index:0;animation:capeW 3s ease-in-out infinite"></div>'+
+      '<div style="position:absolute;width:'+mw+'px;height:'+mh+'px;background:'+h.mc+';border-radius:'+mh+'px;top:'+ht*.22+'px;z-index:3"></div>'+
+      '<div style="display:flex;gap:'+sz*.04+'px;z-index:4;margin-top:'+ht*.15+'px">'+
+        '<div style="width:'+es+'px;height:'+es+'px;background:#fff;border-radius:50%;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;animation:blnk 4s infinite">'+
+          '<div style="width:'+ps+'px;height:'+ps+'px;background:#222;border-radius:50%"></div></div>'+
+        '<div style="width:'+es+'px;height:'+es+'px;background:#fff;border-radius:50%;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;animation:blnk 4s .5s infinite">'+
+          '<div style="width:'+ps+'px;height:'+ps+'px;background:#222;border-radius:50%"></div></div>'+
+      '</div>'+
+      '<div style="width:'+sz*.1+'px;height:'+sz*.04+'px;border-radius:0 0 50% 50%;background:#333;margin-top:1px;z-index:4"></div>'+
+      '<div style="position:absolute;top:'+ht*.48+'px;left:-'+as*.35+'px;width:'+as+'px;height:'+as+'px;background:'+h.gc+';border-radius:50%;z-index:2"></div>'+
+      '<div style="position:absolute;top:'+ht*.48+'px;right:-'+as*.35+'px;width:'+as+'px;height:'+as+'px;background:'+h.gc+';border-radius:50%;z-index:2"></div>'+
+      '<div style="position:absolute;top:-4px;right:-4px;font-size:'+sz*.15+'px;background:#fff;border-radius:50%;width:'+sz*.2+'px;height:'+sz*.2+'px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:5">'+h.pw+'</div>'+
+    '</div>'+
+    '<div style="display:flex;gap:'+sz*.07+'px;margin-top:-1px;z-index:1">'+
+      '<div style="width:'+bw+'px;height:'+bh+'px;background:'+h.gc+';border-radius:2px 2px 5px 5px"></div>'+
+      '<div style="width:'+bw+'px;height:'+bh+'px;background:'+h.gc+';border-radius:2px 2px 5px 5px"></div>'+
+    '</div></div>';
+}
+
+// === 10 WORLDS ===
+const W=[
+{nm:"Volcán de Vocales",em:"🌋",cl:"#FF6347",b1:"#FF6347",b2:"#FF8C00",hi:0,d:"Las 5 vocales"},
+{nm:"Mar de Sílabas",em:"🌊",cl:"#1565C0",b1:"#1565C0",b2:"#00BCD4",hi:1,d:"Sílabas M, P, L, S, T"},
+{nm:"Bosque Encantado",em:"🌳",cl:"#2E7D32",b1:"#2E7D32",b2:"#66BB6A",hi:2,d:"Sílabas N, D, R, F, B, V"},
+{nm:"Cueva Misteriosa",em:"🦇",cl:"#6D4C41",b1:"#5D4037",b2:"#8D6E63",hi:3,d:"C, G, J, H, Ñ, CH, LL, Y"},
+{nm:"Montaña Nevada",em:"🏔️",cl:"#546E7A",b1:"#455A64",b2:"#78909C",hi:4,d:"Sílabas trabadas"},
+{nm:"Isla de Palabras",em:"🏝️",cl:"#00897B",b1:"#00897B",b2:"#26A69A",hi:5,d:"Palabras de 2 sílabas"},
+{nm:"Selva Tropical",em:"🌴",cl:"#558B2F",b1:"#558B2F",b2:"#8BC34A",hi:6,d:"Palabras de 3+ sílabas"},
+{nm:"Ciudad del Cielo",em:"🌤️",cl:"#FF8F00",b1:"#FF8F00",b2:"#FFD54F",hi:7,d:"Oraciones"},
+{nm:"Castillo de Cuentos",em:"🏰",cl:"#7E57C2",b1:"#7E57C2",b2:"#AB47BC",hi:8,d:"Mini cuentos"},
+{nm:"Galaxia Final",em:"🌌",cl:"#283593",b1:"#1A237E",b2:"#5C6BC0",hi:9,d:"Lectura completa"},
+];
+
+// === 42 LEVELS ===
+const LV=[
+// W1: VOCALES
+{w:0,nm:"Vocales A y E",ic:"🅰️",tp:"pick",eg:{t:"Las Vocales A y E",c:"A suena como Abeja 🐝. E suena como Estrella ⭐."},
+  it:[{img:"🐝",wd:"ABEJA",a:"A",o:["A","E","I","O","U"]},{img:"⭐",wd:"ESTRELLA",a:"E",o:["A","E","I","O","U"]},{img:"🌊",wd:"AGUA",a:"A",o:["A","E","I","O","U"]},{img:"🐘",wd:"ELEFANTE",a:"E",o:["A","E","I","O","U"]},{img:"🦅",wd:"ÁGUILA",a:"A",o:["A","E","I","O","U"]},{img:"🏫",wd:"ESCUELA",a:"E",o:["A","E","I","O","U"]},{img:"🎄",wd:"ÁRBOL",a:"A",o:["A","E","I","O","U"]},{img:"🧑",wd:"ENANO",a:"E",o:["A","E","I","O","U"]}]},
+{w:0,nm:"Vocales I, O, U",ic:"🔤",tp:"pick",eg:{t:"Vocales I, O, U",c:"I como Isla 🏝️. O como Ojo 👁️. U como Uva 🍇."},
+  it:[{img:"🏝️",wd:"ISLA",a:"I",o:["A","E","I","O","U"]},{img:"👁️",wd:"OJO",a:"O",o:["A","E","I","O","U"]},{img:"🍇",wd:"UVA",a:"U",o:["A","E","I","O","U"]},{img:"⛪",wd:"IGLESIA",a:"I",o:["A","E","I","O","U"]},{img:"🐻",wd:"OSO",a:"O",o:["A","E","I","O","U"]},{img:"1️⃣",wd:"UNO",a:"U",o:["A","E","I","O","U"]},{img:"🦎",wd:"IGUANA",a:"I",o:["A","E","I","O","U"]},{img:"👂",wd:"OREJA",a:"O",o:["A","E","I","O","U"]}]},
+{w:0,nm:"Todas las Vocales",ic:"🌈",tp:"pick",eg:{t:"¡Las 5 Vocales!",c:"A-E-I-O-U mezcladas. ¡Cada vez más rápido!"},
+  it:[{img:"🍎",wd:"ANILLO",a:"A",o:["A","E","I","O","U"]},{img:"🌟",wd:"ESTRELLA",a:"E",o:["A","E","I","O","U"]},{img:"🧲",wd:"IMÁN",a:"I",o:["A","E","I","O","U"]},{img:"🌊",wd:"OLA",a:"O",o:["A","E","I","O","U"]},{img:"🦄",wd:"UNICORNIO",a:"U",o:["A","E","I","O","U"]},{img:"🫏",wd:"ASNO",a:"A",o:["A","E","I","O","U"]},{img:"🪜",wd:"ESCALERA",a:"E",o:["A","E","I","O","U"]},{img:"🏝️",wd:"ISLA",a:"I",o:["A","E","I","O","U"]}]},
+{w:0,nm:"⭐ Jefe: Vocales",ic:"👑",tp:"pick",boss:1,eg:{t:"¡Prueba Final!",c:"Domina las 5 vocales sin errores."},
+  it:[{img:"🐝",wd:"ABEJA",a:"A",o:["A","E","I","O","U"]},{img:"🐘",wd:"ELEFANTE",a:"E",o:["A","E","I","O","U"]},{img:"⛪",wd:"IGLESIA",a:"I",o:["A","E","I","O","U"]},{img:"🐻",wd:"OSO",a:"O",o:["A","E","I","O","U"]},{img:"🍇",wd:"UVA",a:"U",o:["A","E","I","O","U"]},{img:"🦅",wd:"ÁGUILA",a:"A",o:["A","E","I","O","U"]},{img:"🏫",wd:"ESCUELA",a:"E",o:["A","E","I","O","U"]},{img:"🦄",wd:"UNICORNIO",a:"U",o:["A","E","I","O","U"]},{img:"🦎",wd:"IGUANA",a:"I",o:["A","E","I","O","U"]},{img:"👂",wd:"OREJA",a:"O",o:["A","E","I","O","U"]}]},
+
+// W2: SÍLABAS M,P,L,S,T
+{w:1,nm:"Sílabas con M",ic:"Ⓜ️",tp:"build",eg:{t:"Sílabas con M",c:"MA ME MI MO MU. MA+MÁ=MAMÁ 👩"},
+  it:[{img:"👩",sy:["MA","MÁ"],wd:"MAMÁ",x:["LO","PE"]},{img:"🗺️",sy:["MA","PA"],wd:"MAPA",x:["SI","LU"]},{img:"🖐️",sy:["MA","NO"],wd:"MANO",x:["RI","TO"]},{img:"🪑",sy:["ME","SA"],wd:"MESA",x:["PA","LU"]},{img:"🍈",sy:["ME","LÓN"],wd:"MELÓN",x:["SA","TI"]},{img:"🐒",sy:["MO","NO"],wd:"MONO",x:["PE","LA"]},{img:"🪰",sy:["MOS","CA"],wd:"MOSCA",x:["LU","NI"]},{img:"🧱",sy:["MU","RO"],wd:"MURO",x:["PA","SE"]}]},
+{w:1,nm:"Sílabas con P",ic:"🅿️",tp:"build",eg:{t:"Sílabas con P",c:"PA PE PI PO PU. PAPÁ 👨, PAN 🍞, PATO 🦆."},
+  it:[{img:"👨",sy:["PA","PÁ"],wd:"PAPÁ",x:["MO","LU"]},{img:"🦆",sy:["PA","TO"],wd:"PATO",x:["ME","SI"]},{img:"🐕",sy:["PE","RRO"],wd:"PERRO",x:["GA","LI"]},{img:"🐟",sy:["PE","CA"],wd:"PECA",x:["TO","MA"]},{img:"🦶",sy:["PI","SO"],wd:"PISO",x:["MA","RE"]},{img:"🐔",sy:["PO","LLO"],wd:"POLLO",x:["SA","NI"]},{img:"🚪",sy:["PUER","TA"],wd:"PUERTA",x:["ME","LO"]},{img:"🍞",sy:["PA","NA"],wd:"PANA",x:["SO","LI"]}]},
+{w:1,nm:"Sílabas con L",ic:"🔵",tp:"build",eg:{t:"Sílabas con L",c:"LA LE LI LO LU. LUNA 🌙, LEÓN 🦁."},
+  it:[{img:"🌙",sy:["LU","NA"],wd:"LUNA",x:["PA","TO"]},{img:"🦁",sy:["LE","ÓN"],wd:"LEÓN",x:["MA","SI"]},{img:"📖",sy:["LI","BRO"],wd:"LIBRO",x:["SO","PE"]},{img:"🦜",sy:["LO","RO"],wd:"LORO",x:["MA","NI"]},{img:"🥛",sy:["LE","CHE"],wd:"LECHE",x:["PU","SA"]},{img:"🍋",sy:["LI","MÓN"],wd:"LIMÓN",x:["TO","PE"]},{img:"🌊",sy:["LA","GO"],wd:"LAGO",x:["ME","PI"]},{img:"✏️",sy:["LÁ","PIZ"],wd:"LÁPIZ",x:["MO","SA"]}]},
+{w:1,nm:"Sílabas con S y T",ic:"🟢",tp:"build",eg:{t:"S y T",c:"SA SE SI SO SU · TA TE TI TO TU. SOL ☀️, TOMATE 🍅."},
+  it:[{img:"🐸",sy:["SA","PO"],wd:"SAPO",x:["ME","LU"]},{img:"🍲",sy:["SO","PA"],wd:"SOPA",x:["NI","RA"]},{img:"💺",sy:["SI","LLA"],wd:"SILLA",x:["TO","PE"]},{img:"🍅",sy:["TO","MA","TE"],wd:"TOMATE",x:["LU","SI"]},{img:"🐂",sy:["TO","RO"],wd:"TORO",x:["PA","ME"]},{img:"☕",sy:["TA","ZA"],wd:"TAZA",x:["LO","MI"]},{img:"🌍",sy:["TIE","RRA"],wd:"TIERRA",x:["MA","SO"]},{img:"🧂",sy:["SA","LA"],wd:"SALA",x:["PO","TE"]}]},
+{w:1,nm:"⭐ Jefe: M,P,L,S,T",ic:"👑",tp:"build",boss:1,eg:{t:"¡Desafío!",c:"Forma palabras con M, P, L, S, T."},
+  it:[{img:"👩",sy:["MA","MÁ"],wd:"MAMÁ",x:["TO","LI"]},{img:"🌙",sy:["LU","NA"],wd:"LUNA",x:["PE","SA"]},{img:"🦆",sy:["PA","TO"],wd:"PATO",x:["ME","LI"]},{img:"🍲",sy:["SO","PA"],wd:"SOPA",x:["MI","LA"]},{img:"🐂",sy:["TO","RO"],wd:"TORO",x:["SA","PE"]},{img:"🐒",sy:["MO","NO"],wd:"MONO",x:["TA","LI"]},{img:"🦁",sy:["LE","ÓN"],wd:"LEÓN",x:["PA","MU"]},{img:"💺",sy:["SI","LLA"],wd:"SILLA",x:["TO","PE"]},{img:"✏️",sy:["LÁ","PIZ"],wd:"LÁPIZ",x:["MA","SO"]},{img:"🍅",sy:["TO","MA","TE"],wd:"TOMATE",x:["LU","SI"]}]},
+
+// W3: N,D,R,F,B,V
+{w:2,nm:"Sílabas con N y D",ic:"🟤",tp:"build",eg:{t:"N y D",c:"NA NE NI NO NU · DA DE DI DO DU. NUBE ☁️, DADO 🎲."},
+  it:[{img:"☁️",sy:["NU","BE"],wd:"NUBE",x:["DA","PI"]},{img:"🎲",sy:["DA","DO"],wd:"DADO",x:["NE","LO"]},{img:"🍊",sy:["NA","RAN","JA"],wd:"NARANJA",x:["TO","MI"]},{img:"☝️",sy:["DE","DO"],wd:"DEDO",x:["NA","PO"]},{img:"👦",sy:["NI","ÑO"],wd:"NIÑO",x:["SO","PA"]},{img:"💰",sy:["DI","NE","RO"],wd:"DINERO",x:["MA","LU"]},{img:"🌙",sy:["NO","CHE"],wd:"NOCHE",x:["SA","TE"]},{img:"2️⃣",sy:["DO","CE"],wd:"DOCE",x:["NI","PA"]}]},
+{w:2,nm:"Sílabas con R",ic:"🔴",tp:"build",eg:{t:"R suave y RR fuerte",c:"RA RE RI RO RU. RR fuerte: PERRO 🐕."},
+  it:[{img:"🐸",sy:["RA","NA"],wd:"RANA",x:["TO","ME"]},{img:"👑",sy:["REI","NA"],wd:"REINA",x:["SO","PA"]},{img:"🌹",sy:["RO","SA"],wd:"ROSA",x:["NI","LE"]},{img:"😂",sy:["RI","SA"],wd:"RISA",x:["MO","TA"]},{img:"🐕",sy:["PE","RRO"],wd:"PERRO",x:["GA","LU"]},{img:"🏔️",sy:["RÍ","O"],wd:"RÍO",x:["SA","TE"]},{img:"🕐",sy:["RE","LOJ"],wd:"RELOJ",x:["MA","PI"]},{img:"🐁",sy:["RA","TÓN"],wd:"RATÓN",x:["LO","SE"]}]},
+{w:2,nm:"Sílabas con F, B, V",ic:"🟣",tp:"build",eg:{t:"F, B y V",c:"FA FE FI FO FU · BA BE BI · VA VE VI. FOCA, BOLA, VACA 🐮."},
+  it:[{img:"🦭",sy:["FO","CA"],wd:"FOCA",x:["BO","NI"]},{img:"⚽",sy:["BO","LA"],wd:"BOLA",x:["FA","RE"]},{img:"🐮",sy:["VA","CA"],wd:"VACA",x:["FI","LO"]},{img:"🔥",sy:["FUE","GO"],wd:"FUEGO",x:["BA","NE"]},{img:"🚢",sy:["BAR","CO"],wd:"BARCO",x:["FO","LI"]},{img:"🪟",sy:["VEN","TA","NA"],wd:"VENTANA",x:["BO","FI"]},{img:"📸",sy:["FO","TO"],wd:"FOTO",x:["VA","ME"]},{img:"👗",sy:["VES","TI","DO"],wd:"VESTIDO",x:["FA","BO"]}]},
+{w:2,nm:"⭐ Jefe: N,D,R,F,B,V",ic:"👑",tp:"build",boss:1,eg:{t:"¡Desafío!",c:"Forma palabras con todas las letras nuevas."},
+  it:[{img:"☁️",sy:["NU","BE"],wd:"NUBE",x:["DA","FI"]},{img:"🐸",sy:["RA","NA"],wd:"RANA",x:["BO","NE"]},{img:"🐮",sy:["VA","CA"],wd:"VACA",x:["FO","RI"]},{img:"🔥",sy:["FUE","GO"],wd:"FUEGO",x:["NA","DE"]},{img:"🎲",sy:["DA","DO"],wd:"DADO",x:["RE","BO"]},{img:"🐕",sy:["PE","RRO"],wd:"PERRO",x:["FA","NI"]},{img:"🚢",sy:["BAR","CO"],wd:"BARCO",x:["VE","DO"]},{img:"👑",sy:["REI","NA"],wd:"REINA",x:["FO","BA"]}]},
+
+// W4: C,G,J,H,Ñ,CH,LL,Y
+{w:3,nm:"Sílabas con C y G",ic:"🐱",tp:"build",eg:{t:"CA CO CU · GA GO GU",c:"C fuerte: CASA. G fuerte: GATO 🐱."},
+  it:[{img:"🏠",sy:["CA","SA"],wd:"CASA",x:["GO","MI"]},{img:"🐱",sy:["GA","TO"],wd:"GATO",x:["CU","PE"]},{img:"💧",sy:["GO","TA"],wd:"GOTA",x:["CA","LI"]},{img:"🟤",sy:["CO","CO"],wd:"COCO",x:["GU","SA"]},{img:"🐛",sy:["GU","SA","NO"],wd:"GUSANO",x:["CO","TA"]},{img:"🟩",sy:["CU","BO"],wd:"CUBO",x:["GA","NI"]},{img:"🐇",sy:["CO","NE","JO"],wd:"CONEJO",x:["GA","MO"]},{img:"🧤",sy:["GUAN","TE"],wd:"GUANTE",x:["CO","PA"]}]},
+{w:3,nm:"Sílabas con J y H",ic:"🧹",tp:"build",eg:{t:"J y H",c:"JA JE JI JO JU (fuerte). H es muda: HUEVO 🥚, HOJA 🍃."},
+  it:[{img:"🧹",sy:["JA","BÓN"],wd:"JABÓN",x:["HO","MI"]},{img:"🥚",sy:["HUE","VO"],wd:"HUEVO",x:["JA","LE"]},{img:"🦒",sy:["JI","RA","FA"],wd:"JIRAFA",x:["HO","ME"]},{img:"🍃",sy:["HO","JA"],wd:"HOJA",x:["JU","PI"]},{img:"🧃",sy:["JU","GO"],wd:"JUGO",x:["HE","SA"]},{img:"🧊",sy:["HIE","LO"],wd:"HIELO",x:["JA","TO"]},{img:"🏰",sy:["JUE","GO"],wd:"JUEGO",x:["HO","MA"]},{img:"🐜",sy:["HOR","MI","GA"],wd:"HORMIGA",x:["JU","PE"]}]},
+{w:3,nm:"Ñ, CH, LL, Y",ic:"🇪🇸",tp:"build",eg:{t:"Letras especiales",c:"Ñ: NIÑO. CH: CHOCOLATE 🍫. LL: LLUVIA 🌧️. Y: PLAYA 🏖️."},
+  it:[{img:"👦",sy:["NI","ÑO"],wd:"NIÑO",x:["CHO","LLA"]},{img:"🍫",sy:["CHO","CO","LA","TE"],wd:"CHOCOLATE",x:["ÑO","YA"]},{img:"🌧️",sy:["LLU","VIA"],wd:"LLUVIA",x:["CHE","ÑA"]},{img:"🗝️",sy:["LLA","VE"],wd:"LLAVE",x:["ÑO","CHI"]},{img:"📅",sy:["A","ÑO"],wd:"AÑO",x:["CHO","LLE"]},{img:"🧑‍🍳",sy:["CHI","CO"],wd:"CHICO",x:["ÑA","LLO"]},{img:"🐔",sy:["GA","LLI","NA"],wd:"GALLINA",x:["CHO","ÑI"]},{img:"🏖️",sy:["PLA","YA"],wd:"PLAYA",x:["CHE","ÑO"]}]},
+{w:3,nm:"⭐ Jefe: Especiales",ic:"👑",tp:"build",boss:1,eg:{t:"¡Gran Desafío!",c:"C, G, J, H, Ñ, CH, LL, Y. ¡El más difícil!"},
+  it:[{img:"🐱",sy:["GA","TO"],wd:"GATO",x:["JA","ÑI"]},{img:"🧹",sy:["JA","BÓN"],wd:"JABÓN",x:["CHO","GA"]},{img:"🍫",sy:["CHO","CO","LA","TE"],wd:"CHOCOLATE",x:["ÑO","JU"]},{img:"🌧️",sy:["LLU","VIA"],wd:"LLUVIA",x:["GA","HO"]},{img:"🦒",sy:["JI","RA","FA"],wd:"JIRAFA",x:["CHE","ÑA"]},{img:"🐜",sy:["HOR","MI","GA"],wd:"HORMIGA",x:["JU","LLA"]},{img:"🐇",sy:["CO","NE","JO"],wd:"CONEJO",x:["ÑO","CHI"]},{img:"📅",sy:["A","ÑO"],wd:"AÑO",x:["GA","JE"]}]},
+
+// W5: TRABADAS
+{w:4,nm:"BL, BR, CL, CR",ic:"🔷",tp:"build",eg:{t:"Sílabas trabadas 1",c:"Dos consonantes: BLANCO, BRAZO, CLASE, CREMA."},
+  it:[{img:"⬜",sy:["BLAN","CO"],wd:"BLANCO",x:["CRI","PLA"]},{img:"💪",sy:["BRA","ZO"],wd:"BRAZO",x:["CLO","FRE"]},{img:"🏫",sy:["CLA","SE"],wd:"CLASE",x:["BRI","PLO"]},{img:"🧴",sy:["CRE","MA"],wd:"CREMA",x:["BLA","TRI"]},{img:"🐴",sy:["CA","BRA"],wd:"CABRA",x:["CLO","BLE"]},{img:"🔑",sy:["CLA","VO"],wd:"CLAVO",x:["BRU","FRI"]},{img:"✝️",sy:["CRUZ"],wd:"CRUZ",x:["BLA","TRO"]},{img:"📖",sy:["LI","BRO"],wd:"LIBRO",x:["CLA","PLI"]}]},
+{w:4,nm:"FL, FR, GL, GR",ic:"🔶",tp:"build",eg:{t:"Sílabas trabadas 2",c:"FLOR 🌸, FRUTA 🍇, GLOBO 🌐, GRANO."},
+  it:[{img:"🌸",sy:["FLOR"],wd:"FLOR",x:["GRA","PLI"]},{img:"🍇",sy:["FRU","TA"],wd:"FRUTA",x:["GLO","BRE"]},{img:"🌐",sy:["GLO","BO"],wd:"GLOBO",x:["FRI","CRA"]},{img:"🗣️",sy:["GRI","TO"],wd:"GRITO",x:["FLA","BRO"]},{img:"🥶",sy:["FRÍ","O"],wd:"FRÍO",x:["GLA","TRI"]},{img:"⛪",sy:["I","GLE","SIA"],wd:"IGLESIA",x:["FRU","BRA"]},{img:"📏",sy:["RE","GLA"],wd:"REGLA",x:["FRE","CLO"]},{img:"🐱",sy:["GRA","NO"],wd:"GRANO",x:["FLO","BLI"]}]},
+{w:4,nm:"PL, PR, TR",ic:"🔺",tp:"build",eg:{t:"Sílabas trabadas 3",c:"PLATO 🍽️, PRIMO, TREN 🚂, TRES."},
+  it:[{img:"🍽️",sy:["PLA","TO"],wd:"PLATO",x:["TRI","FRO"]},{img:"👦",sy:["PRI","MO"],wd:"PRIMO",x:["TRA","BLE"]},{img:"🚂",sy:["TREN"],wd:"TREN",x:["PLA","GRI"]},{img:"3️⃣",sy:["TRES"],wd:"TRES",x:["PLO","FRA"]},{img:"🏖️",sy:["PLA","YA"],wd:"PLAYA",x:["TRI","GRO"]},{img:"🏆",sy:["PRE","MIO"],wd:"PREMIO",x:["TRA","BLI"]},{img:"😢",sy:["TRIS","TE"],wd:"TRISTE",x:["PLE","GRA"]},{img:"🌿",sy:["PLAN","TA"],wd:"PLANTA",x:["TRO","FRI"]}]},
+{w:4,nm:"⭐ Jefe: Trabadas",ic:"👑",tp:"build",boss:1,eg:{t:"¡Desafío Trabadas!",c:"BR,BL,CR,CL,FR,FL,GR,GL,PR,PL,TR."},
+  it:[{img:"💪",sy:["BRA","ZO"],wd:"BRAZO",x:["FLI","TRO"]},{img:"🌸",sy:["FLOR"],wd:"FLOR",x:["BRA","GLI"]},{img:"🚂",sy:["TREN"],wd:"TREN",x:["PLA","CRO"]},{img:"🍇",sy:["FRU","TA"],wd:"FRUTA",x:["BLE","GRI"]},{img:"🍽️",sy:["PLA","TO"],wd:"PLATO",x:["TRI","FRO"]},{img:"🌐",sy:["GLO","BO"],wd:"GLOBO",x:["CRA","PLE"]},{img:"🧴",sy:["CRE","MA"],wd:"CREMA",x:["BLO","TRA"]},{img:"🏫",sy:["CLA","SE"],wd:"CLASE",x:["GRO","FLE"]}]},
+
+// W6: PALABRAS 2 SÍL
+{w:5,nm:"Animales",ic:"🐱",tp:"img",eg:{t:"Lee Animales",c:"Lee la palabra y toca el dibujo. GA-TO = 🐱"},
+  it:[{wd:"GATO",a:"🐱",o:["🐱","🐶","🐸","🐒"]},{wd:"PATO",a:"🦆",o:["🐔","🦆","🦜","🐧"]},{wd:"RANA",a:"🐸",o:["🐸","🐢","🦎","🐊"]},{wd:"LORO",a:"🦜",o:["🦅","🦜","🐦","🦢"]},{wd:"LEÓN",a:"🦁",o:["🐯","🦁","🐻","🐺"]},{wd:"MONO",a:"🐒",o:["🐒","🐶","🐱","🐻"]},{wd:"FOCA",a:"🦭",o:["🐬","🦭","🐟","🐙"]},{wd:"TORO",a:"🐂",o:["🐂","🐎","🐏","🐃"]}]},
+{w:5,nm:"La Casa",ic:"🏠",tp:"img",eg:{t:"Cosas de Casa",c:"Objetos cotidianos. Lee y toca el dibujo."},
+  it:[{wd:"MESA",a:"🪑",o:["🪑","🛋️","🚪","🪟"]},{wd:"SILLA",a:"💺",o:["💺","🪑","🛏️","🚿"]},{wd:"CAMA",a:"🛏️",o:["🛏️","🛋️","🚿","💺"]},{wd:"VASO",a:"🥛",o:["🍵","🥛","🍺","🧃"]},{wd:"LLAVE",a:"🗝️",o:["🔑","🗝️","🔒","🔓"]},{wd:"PUERTA",a:"🚪",o:["🚪","🪟","🧱","🏠"]},{wd:"TAZA",a:"☕",o:["☕","🍵","🥤","🧃"]},{wd:"PLATO",a:"🍽️",o:["🍽️","🥄","🍴","🔪"]}]},
+{w:5,nm:"Comida",ic:"🍎",tp:"img",eg:{t:"Alimentos",c:"Lee el nombre de la comida. ¡Yum!"},
+  it:[{wd:"SOPA",a:"🍲",o:["🍲","🍕","🍔","🍟"]},{wd:"LECHE",a:"🥛",o:["🥛","🧃","🍵","🍺"]},{wd:"QUESO",a:"🧀",o:["🧈","🧀","🥚","🍞"]},{wd:"PAN",a:"🍞",o:["🍞","🥐","🧁","🍪"]},{wd:"ARROZ",a:"🍚",o:["🍚","🍝","🌽","🥔"]},{wd:"HUEVO",a:"🥚",o:["🥚","🧀","🧈","🥛"]},{wd:"MIEL",a:"🍯",o:["🍯","🧂","🫒","🥜"]},{wd:"FRESA",a:"🍓",o:["🍓","🍒","🍎","🍑"]}]},
+{w:5,nm:"⭐ Jefe: Lectura Rápida",ic:"👑",tp:"img",boss:1,eg:{t:"¡Lectura Veloz!",c:"Velocidad + precisión = Dominio Kumon."},
+  it:[{wd:"GATO",a:"🐱",o:["🐱","🐶","🐸","🐒"]},{wd:"LUNA",a:"🌙",o:["☀️","🌙","⭐","🌊"]},{wd:"ROSA",a:"🌹",o:["🌻","🌹","🌷","🌺"]},{wd:"DADO",a:"🎲",o:["🎲","🎯","🎳","🎪"]},{wd:"NUBE",a:"☁️",o:["☁️","🌧️","⛈️","🌈"]},{wd:"VACA",a:"🐮",o:["🐮","🐷","🐑","🐴"]},{wd:"RELOJ",a:"🕐",o:["🕐","⏰","⏱️","🕰️"]},{wd:"FLOR",a:"🌸",o:["🌸","🌻","🌺","🌷"]},{wd:"TREN",a:"🚂",o:["🚂","🚗","✈️","🚢"]},{wd:"FRUTA",a:"🍇",o:["🍇","🌽","🥔","🥕"]}]},
+
+// W7: PALABRAS 3+ SÍL
+{w:6,nm:"Animales Grandes",ic:"🐘",tp:"img",eg:{t:"Palabras Largas",c:"Lee sílaba por sílaba: MA-RI-PO-SA 🦋"},
+  it:[{wd:"MARIPOSA",a:"🦋",o:["🦋","🐛","🐝","🐞"]},{wd:"TORTUGA",a:"🐢",o:["🐸","🐢","🦎","🐊"]},{wd:"CABALLO",a:"🐴",o:["🐴","🐮","🐷","🐑"]},{wd:"CONEJO",a:"🐇",o:["🐇","🐿️","🦔","🐁"]},{wd:"BALLENA",a:"🐋",o:["🐋","🐬","🐟","🦈"]},{wd:"JIRAFA",a:"🦒",o:["🦒","🐘","🦓","🐪"]},{wd:"GALLINA",a:"🐔",o:["🐔","🦆","🦜","🦢"]},{wd:"ELEFANTE",a:"🐘",o:["🐘","🦛","🦏","🐻"]}]},
+{w:6,nm:"Objetos Largos",ic:"🎸",tp:"img",eg:{t:"Más Palabras Largas",c:"Sigue leyendo. ¡Cada vez más fácil!"},
+  it:[{wd:"PARAGUAS",a:"☂️",o:["☂️","🌂","🌧️","⛈️"]},{wd:"ESTRELLA",a:"⭐",o:["⭐","🌙","☀️","💫"]},{wd:"ZAPATO",a:"👟",o:["🧦","👟","🥾","👠"]},{wd:"CAMISA",a:"👕",o:["👕","👗","🧥","👖"]},{wd:"CASTILLO",a:"🏰",o:["🏠","🏰","⛪","🏫"]},{wd:"GUITARRA",a:"🎸",o:["🎸","🎹","🥁","🎺"]},{wd:"CORAZÓN",a:"❤️",o:["💎","❤️","💜","💛"]},{wd:"NARANJA",a:"🍊",o:["🍊","🍋","🍎","🍐"]}]},
+{w:6,nm:"Palabras Difíciles",ic:"🧠",tp:"img",eg:{t:"Nivel Avanzado",c:"Las más largas. Lee despacio, sílaba por sílaba."},
+  it:[{wd:"CHOCOLATE",a:"🍫",o:["🍫","🍬","🍭","🍪"]},{wd:"DINOSAURIO",a:"🦕",o:["🦕","🐊","🦎","🐉"]},{wd:"HELICÓPTERO",a:"🚁",o:["🚁","✈️","🛩️","🚀"]},{wd:"COMPUTADORA",a:"💻",o:["💻","📱","📺","🖥️"]},{wd:"BIBLIOTECA",a:"📚",o:["📚","🏫","🏛️","🏠"]},{wd:"TELEVISIÓN",a:"📺",o:["📺","📻","💻","📱"]},{wd:"CALENDARIO",a:"📅",o:["📅","📖","📰","🗒️"]},{wd:"MANZANA",a:"🍎",o:["🍎","🍊","🍐","🍑"]}]},
+{w:6,nm:"⭐ Jefe: SuperLector",ic:"👑",tp:"img",boss:1,eg:{t:"¡SuperLector!",c:"Lee cualquier palabra. ¡Ya eres un SuperLector!"},
+  it:[{wd:"ELEFANTE",a:"🐘",o:["🐘","🦛","🦏","🐻"]},{wd:"CHOCOLATE",a:"🍫",o:["🍫","🍬","🍭","🍪"]},{wd:"PARAGUAS",a:"☂️",o:["☂️","🌂","🌧️","⛈️"]},{wd:"GUITARRA",a:"🎸",o:["🎸","🎹","🥁","🎺"]},{wd:"DINOSAURIO",a:"🦕",o:["🦕","🐊","🦎","🐉"]},{wd:"CALENDARIO",a:"📅",o:["📅","📖","📰","🗒️"]},{wd:"HELICÓPTERO",a:"🚁",o:["🚁","✈️","🛩️","🚀"]},{wd:"MANZANA",a:"🍎",o:["🍎","🍊","🍐","🍑"]}]},
+
+// W8: ORACIONES
+{w:7,nm:"Oraciones: Animales",ic:"🐾",tp:"sent",eg:{t:"Completar Oraciones",c:"Falta una palabra. Mira el dibujo y elige."},
+  it:[{t:"El ___ dice miau.",img:"🐱",a:"GATO",o:["GATO","PERRO","PATO"]},{t:"El ___ ladra fuerte.",img:"🐶",a:"PERRO",o:["GATO","PERRO","MONO"]},{t:"La ___ da leche.",img:"🐮",a:"VACA",o:["VACA","RANA","FOCA"]},{t:"El ___ vuela alto.",img:"🦅",a:"ÁGUILA",o:["RANA","ÁGUILA","GATO"]},{t:"La ___ salta mucho.",img:"🐸",a:"RANA",o:["VACA","RANA","FOCA"]},{t:"El ___ tiene trompa.",img:"🐘",a:"ELEFANTE",o:["ELEFANTE","JIRAFA","MONO"]},{t:"El ___ tiene plumas.",img:"🦜",a:"LORO",o:["LORO","GATO","RANA"]},{t:"La ___ nada en el mar.",img:"🐬",a:"BALLENA",o:["GALLINA","TORTUGA","BALLENA"]}]},
+{w:7,nm:"Oraciones: Vida",ic:"🌞",tp:"sent",eg:{t:"Oraciones Cotidianas",c:"Cosas de cada día. Lee y completa."},
+  it:[{t:"El ___ brilla en el cielo.",img:"☀️",a:"SOL",o:["SOL","MAR","PEZ"]},{t:"Escribo con el ___.",img:"✏️",a:"LÁPIZ",o:["GOMA","LÁPIZ","MESA"]},{t:"Duermo en mi ___.",img:"🛏️",a:"CAMA",o:["SILLA","CAMA","MESA"]},{t:"Leo un ___ antes de dormir.",img:"📖",a:"LIBRO",o:["LIBRO","LÁPIZ","CUADRO"]},{t:"Bebo ___ en el desayuno.",img:"🥛",a:"LECHE",o:["SOPA","LECHE","JUGO"]},{t:"Voy a la ___ a estudiar.",img:"🏫",a:"ESCUELA",o:["TIENDA","PLAYA","ESCUELA"]},{t:"Me pongo los ___.",img:"👟",a:"ZAPATOS",o:["GUANTES","ZAPATOS","LENTES"]},{t:"Me lavo las ___.",img:"🖐️",a:"MANOS",o:["PIERNAS","MANOS","OREJAS"]}]},
+{w:7,nm:"¿Verdadero o Falso?",ic:"✅",tp:"tf",eg:{t:"Verdadero o Falso",c:"¿La oración es verdadera? 'Los peces vuelan' → ❌"},
+  it:[{t:"El sol es amarillo. ☀️",a:true},{t:"Los peces vuelan. 🐟",a:false},{t:"La luna sale de noche. 🌙",a:true},{t:"Los gatos ladran. 🐱",a:false},{t:"El agua es azul. 💧",a:true},{t:"Las ranas tienen plumas. 🐸",a:false},{t:"Los pájaros tienen alas. 🐦",a:true},{t:"Los elefantes son pequeños. 🐘",a:false},{t:"El fuego es caliente. 🔥",a:true},{t:"Las piedras son blandas. 🪨",a:false}]},
+{w:7,nm:"⭐ Jefe: Oraciones",ic:"👑",tp:"sent",boss:1,eg:{t:"¡Desafío!",c:"Completa todas las oraciones sin errores."},
+  it:[{t:"La ___ sale de noche.",img:"🌙",a:"LUNA",o:["NUBE","LUNA","VELA"]},{t:"Mi ___ se llama Toby.",img:"🐶",a:"PERRO",o:["GATO","PERRO","PATO"]},{t:"Las ___ vuelan.",img:"🦋",a:"MARIPOSAS",o:["RANAS","MARIPOSAS","PIEDRAS"]},{t:"El ___ nada en el río.",img:"🐟",a:"PEZ",o:["PATO","PEZ","OSO"]},{t:"El ___ tiene páginas.",img:"📖",a:"LIBRO",o:["CUADRO","LIBRO","LÁPIZ"]},{t:"La ___ tiene pétalos.",img:"🌹",a:"ROSA",o:["ROSA","HOJA","RAMA"]},{t:"Viajo en un ___.",img:"🚗",a:"CARRO",o:["AVIÓN","CARRO","BARCO"]},{t:"Me gusta comer ___.",img:"🍎",a:"MANZANA",o:["MANZANA","PIEDRA","LÁPIZ"]}]},
+
+// W9: CUENTOS
+{w:8,nm:"Cuento: Mascotas",ic:"🐱",tp:"read",eg:{t:"Mini Cuento 1",c:"Lee el cuento y responde la pregunta."},
+  it:[{st:"Lola tiene un gato negro. Se llama Milo. Juegan juntos en el jardín.",q:"¿De qué color es el gato?",a:"Negro",o:["Blanco","Negro","Gris"]},{st:"Pedro tiene un perro grande. Se llama Toby. Le gusta correr en el parque.",q:"¿Cómo se llama el perro?",a:"Toby",o:["Rex","Toby","Max"]},{st:"Ana tiene tres peces: azul, rojo y amarillo. Nadan en la pecera.",q:"¿Cuántos peces tiene?",a:"Tres",o:["Dos","Tres","Cuatro"]},{st:"Carlos tiene un loro verde. El loro dice '¡Hola!' todos los días.",q:"¿Qué dice el loro?",a:"¡Hola!",o:["¡Adiós!","¡Hola!","¡Buenos días!"]}]},
+{w:8,nm:"Cuento: Aventuras",ic:"⚔️",tp:"read",eg:{t:"Mini Cuento 2",c:"Cuentos más largos. Lee despacio."},
+  it:[{st:"Pedro fue al parque. Jugó con la pelota roja. Después comió un helado de chocolate.",q:"¿De qué sabor era el helado?",a:"Chocolate",o:["Fresa","Chocolate","Vainilla"]},{st:"María fue a la playa con su mamá. Hicieron un castillo de arena muy grande.",q:"¿Qué hicieron?",a:"Un castillo",o:["Un barco","Un castillo","Una torre"]},{st:"Tomás encontró una estrella brillante en el jardín. La recogió y pidió un deseo.",q:"¿Qué encontró?",a:"Una estrella",o:["Una piedra","Una moneda","Una estrella"]},{st:"La princesa vivía en un castillo alto. Tenía un dragón amigo de color verde.",q:"¿De qué color era el dragón?",a:"Verde",o:["Rojo","Verde","Azul"]}]},
+{w:8,nm:"Cuento: Escuela",ic:"🏫",tp:"read",eg:{t:"Mini Cuento 3",c:"Cuentos sobre la escuela."},
+  it:[{st:"La maestra leyó un cuento de piratas. A todos los niños les gustó mucho.",q:"¿De qué era el cuento?",a:"De piratas",o:["De princesas","De piratas","De animales"]},{st:"Luis llevó su lonchera azul. Dentro había un sándwich de jamón y jugo de naranja.",q:"¿De qué color era la lonchera?",a:"Azul",o:["Roja","Azul","Verde"]},{st:"Sara pintó a su familia: papá, mamá, su hermano y su perro Toby.",q:"¿Cuántas personas pintó?",a:"Tres",o:["Dos","Tres","Cuatro"]},{st:"En el recreo jugaron fútbol. El equipo de Pablo ganó tres a uno.",q:"¿Qué deporte jugaron?",a:"Fútbol",o:["Básquet","Fútbol","Tenis"]}]},
+{w:8,nm:"⭐ Jefe: Cuentos",ic:"👑",tp:"read",boss:1,eg:{t:"¡Gran Lectura!",c:"Los cuentos más largos. ¡Eres un gran lector!"},
+  it:[{st:"En Kaboom City vivían los SuperThings. Eran objetos con superpoderes. Un día, el villano Borrón robó todas las letras.",q:"¿Quién robó las letras?",a:"Borrón",o:["Lapizor","Borrón","Librix"]},{st:"María lee un libro cada noche. Su libro favorito es de dragones. El dragón se llama Fuego y es verde.",q:"¿Cuándo lee María?",a:"Antes de dormir",o:["Por la mañana","Antes de dormir","En la tarde"]},{st:"En la granja hay gallinas que ponen huevos, vacas que dan leche y caballos que corren rápido.",q:"¿Qué dan las vacas?",a:"Leche",o:["Huevos","Leche","Lana"]},{st:"Pablo y su hermana fueron al zoológico. Vieron elefantes, jirafas y monos. Los monos eran los más divertidos.",q:"¿Qué animales eran divertidos?",a:"Los monos",o:["Las jirafas","Los monos","Los elefantes"]}]},
+
+// W10: FINAL
+{w:9,nm:"Lectura Avanzada",ic:"📚",tp:"read",eg:{t:"¡Lectura Avanzada!",c:"Cuentos largos con detalles. ¡Casi terminas!"},
+  it:[{st:"Laura fue al mercado. Compró manzanas rojas, plátanos amarillos y uvas moradas. Hizo una ensalada de frutas para toda la familia.",q:"¿Qué hizo con las frutas?",a:"Una ensalada",o:["Un jugo","Una ensalada","Un pastel"]},{st:"El abuelo de Martín tiene una huerta. Cultiva tomates, lechugas y zanahorias. Los sábados, Martín va a ayudarle a regar.",q:"¿Cuándo va Martín?",a:"Los sábados",o:["Los lunes","Los sábados","Los domingos"]},{st:"Sofía encontró un gatito gris con ojos verdes. Lo llevó a casa y le dio leche. Lo llamó Copito.",q:"¿Cómo lo llamó?",a:"Copito",o:["Milo","Copito","Toby"]},{st:"El capitán miró el mapa. Navegaron al este. Después de tres días, vieron la isla del tesoro.",q:"¿Cuántos días viajaron?",a:"Tres",o:["Uno","Tres","Cinco"]}]},
+{w:9,nm:"🏆 FINAL: SuperLector",ic:"🏆",tp:"read",boss:1,eg:{t:"🏆 ¡LA PRUEBA FINAL!",c:"¡TODOS LOS HÉROES CONFÍAN EN TI! Lee y responde."},
+  it:[{st:"Había una vez en Kaboom City un grupo de héroes especiales. Eran objetos de la vida diaria con superpoderes: un lápiz que dibujaba rayos, una bombilla que iluminaba la verdad, una manzana con fuerza increíble, una estrella brillante y un libro que sabía todo.",q:"¿Cuántos héroes había?",a:"Cinco",o:["Tres","Cinco","Siete"]},{st:"Un día oscuro, el villano Borrón robó todas las letras. Los carteles quedaron en blanco. Los libros perdieron sus palabras. Nadie podía leer nada.",q:"¿Qué robó Borrón?",a:"Las letras",o:["Los colores","Las letras","Los números"]},{st:"Un niño valiente recuperó las vocales en el volcán, las sílabas en el mar, las palabras en el bosque y las oraciones en el cielo. ¡Cada nivel lo hizo más fuerte!",q:"¿Dónde recuperó las vocales?",a:"En el volcán",o:["En el mar","En el volcán","En el bosque"]},{st:"Al final, el niño leyó el cuento más difícil y derrotó a Borrón para siempre. Las letras volvieron. Todos aprendieron que leer es el superpoder más grande que existe. FIN ✨",q:"¿Cuál es el superpoder más grande?",a:"Leer",o:["Volar","Leer","La fuerza"]}]},
+];
+
+// === STATE & HELPERS ===
+var S={sc:'home',cl:null,stars:{},ei:0,its:[],cor:0,tot:0,sel:null,ok:null,sec:0,sp:[],so:[]};
+var tmr=null;
+var sh=function(a){return a.slice().sort(function(){return Math.random()-.5})};
+var CH=["¡Genial!","¡Súper!","¡Bravo!","¡Wow!","¡Increíble!","¡Perfecto!"];
+function unlk(i){return i===0||(S.stars[i-1]||0)>0}
+function curLvl(){var c=0;for(var i=0;i<LV.length;i++){if(!unlk(i))break;c=i;}return c;}
+function tsAll(){var t=0;for(var k in S.stars)t+=S.stars[k];return t;}
+
+// === RENDER ===
+function R(){
+  var a=document.getElementById('app');
+  if(S.sc==='home')a.innerHTML=homeHTML();
+  else if(S.sc==='map')a.innerHTML=mapHTML();
+  else if(S.sc==='eg')a.innerHTML=egHTML();
+  else if(S.sc==='play')a.innerHTML=playHTML();
+  else if(S.sc==='res')a.innerHTML=resHTML();
+  document.body.style.background=S.sc==='home'?'linear-gradient(170deg,#0f0c29,#302b63,#24243e)':
+    S.sc==='map'?'linear-gradient(180deg,#0f0c29,#302b63 40%,#24243e)':
+    S.sc==='eg'?'linear-gradient(135deg,'+W[LV[S.cl].w].b1+','+W[LV[S.cl].w].b2+')':
+    S.sc==='res'?'linear-gradient(135deg,'+W[LV[S.cl].w].b1+','+W[LV[S.cl].w].b2+')':
+    'linear-gradient(170deg,#FAFAFA,#F5F5FF)';
+  if(S.sc==='map'){var n=document.querySelector('[data-l="'+curLvl()+'"]');if(n)n.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+
+function homeHTML(){
+  var chs=H.slice(0,5).map(function(h,i){return'<div style="animation:float '+(2+i*.3)+'s ease-in-out infinite;animation-delay:'+i*.15+'s">'+ST(h,40)+'</div>';}).join('');
+  var ws=W.map(function(w){return'<div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,'+w.b1+','+w.b2+');display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2);border:1px solid #fff2">'+w.em+'</div>';}).join('');
+  return'<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">'+
+    '<div style="font-size:9px;color:#FFD70099;font-family:Fredoka,sans-serif;letter-spacing:3px">✦ KABOOM CITY ACADEMY ✦</div>'+
+    '<h1 style="font-family:Fredoka,sans-serif;font-size:30px;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.3);margin:2px 0">Super Aprende</h1>'+
+    '<div style="font-size:10px;color:#87CEEB;font-family:Fredoka,sans-serif;margin-bottom:14px">🏫 Curso Completo de Lectura · Método Kumon</div>'+
+    '<div style="display:flex;gap:2px;margin-bottom:16px;flex-wrap:wrap;justify-content:center">'+chs+'</div>'+
+    '<button onclick="S.sc=\'map\';R()" style="padding:13px 34px;border-radius:50px;font-size:18px;font-weight:700;color:#1a1a2e;background:linear-gradient(135deg,#FFD700,#FFA500);box-shadow:0 4px 20px #FFD70060;animation:pulse 2s infinite;margin-bottom:12px">🚀 ¡COMENZAR!</button>'+
+    (tsAll()>0?'<div style="font-family:Fredoka,sans-serif;color:#FFD700;font-size:13px">⭐ '+tsAll()+' estrellas</div>':'')+
+    '<div style="display:flex;gap:3px;margin-top:12px;flex-wrap:wrap;justify-content:center">'+ws+'</div>'+
+    '<div style="background:#ffffff08;border-radius:12px;padding:8px;max-width:300px;margin:14px auto 0;border:1px solid #ffffff08">'+
+      '<div style="font-size:9px;color:#ffffff50;line-height:1.5">🗺️ 10 Mundos · 📚 42 Niveles · 🎯 350+ Ejercicios<br>Vocales → Sílabas → Trabadas → Palabras → Oraciones → Cuentos</div></div>'+
+  '</div>';
+}
+
+function mapHTML(){
+  var cl=curLvl(),ts=tsAll(),r='';
+  r+='<div style="position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0f0c29ee,#0f0c2900);padding:10px 16px 16px;display:flex;justify-content:space-between;align-items:center">'+
+    '<button onclick="S.sc=\'home\';R()" style="padding:5px 12px;border-radius:8px;background:#fff1;color:#fff9;font-size:12px;border:1px solid #fff2">🏠</button>'+
+    '<div style="font-family:Fredoka,sans-serif;font-size:10px;color:#fff6">🎮 Curso Completo</div>'+
+    '<div style="font-family:Fredoka,sans-serif;color:#FFD700;font-size:13px;font-weight:700;background:rgba(0,0,0,.4);padding:4px 12px;border-radius:10px">⭐'+ts+'/'+LV.length*3+'</div></div>';
+  r+='<div style="padding:0 16px 60px">';
+  W.forEach(function(w,wi){
+    var lvs=[];LV.forEach(function(l,li){if(l.w===wi)lvs.push({l:l,i:li});});
+    r+='<div style="margin-bottom:14px">'+
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:7px 10px;background:linear-gradient(135deg,'+w.b1+'30,'+w.b2+'15);border-radius:11px;border:2px solid '+w.cl+'40">'+
+        '<span style="font-size:22px">'+w.em+'</span>'+
+        '<div style="flex:1"><div style="font-family:Fredoka,sans-serif;font-size:12px;font-weight:700;color:'+w.cl+'">Mundo '+(wi+1)+': '+w.nm+'</div>'+
+          '<div style="font-size:9px;color:#fff7">'+w.d+'</div></div>'+ST(H[w.hi],26)+'</div>';
+    r+='<div style="padding:0 6px">';
+    lvs.forEach(function(lv,li){
+      var ul=unlk(lv.i),ic=lv.i===cl,st=S.stars[lv.i]||0,isL=li%2===0;
+      if(li>0)r+='<div style="width:3px;height:6px;background:'+(ul?w.cl+'60':'#fff1')+';margin:0 auto;border-radius:2px"></div>';
+      r+='<div data-l="'+lv.i+'" onclick="'+(ul?'selLv('+lv.i+')':'')+'" style="display:flex;align-items:center;gap:7px;flex-direction:'+(isL?'row':'row-reverse')+
+        ';padding:6px 9px;border-radius:12px;cursor:'+(ul?'pointer':'default')+
+        ';background:'+(ic?'linear-gradient(135deg,'+w.b1+'40,'+w.b2+'20)':ul?'#ffffff05':'#ffffff02')+
+        ';border:'+(ic?'2px solid '+w.cl:'2px solid transparent')+
+        ';box-shadow:'+(ic?'0 0 14px '+w.cl+'30':'none')+';opacity:'+(ul?1:.3)+
+        ';animation:'+(ic?'pulse 2s infinite':'none')+';transition:all .3s;margin-bottom:2px">'+
+        '<div style="width:36px;height:36px;border-radius:50%;flex-shrink:0;background:'+(st>0?'linear-gradient(135deg,'+w.b1+','+w.b2+')':ul?'#fff1':'#fff05')+
+          ';border:2px solid '+(st>0?w.cl:ul?'#fff2':'#fff1')+';display:flex;align-items:center;justify-content:center;font-size:'+(lv.l.boss?16:13)+'px'+
+          ';box-shadow:'+(st>0?'0 0 8px '+w.cl+'50':'none')+'">'+ (!ul?'🔒':st>0?lv.l.ic:lv.l.boss?'👑':(wi*5+li+1))+'</div>'+
+        '<div style="flex:1;text-align:'+(isL?'left':'right')+'">'+
+          '<div style="font-family:Fredoka,sans-serif;font-size:11px;font-weight:700;color:'+(ul?'#fff':'#fff4')+'">'+(lv.l.boss?'⭐ ':'')+lv.l.nm+'</div>'+
+          (st>0?'<div style="font-size:10px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div>':'')+
+          (ic&&st===0?'<div style="font-size:8px;color:'+w.cl+';font-weight:700">▶ ¡Jugar!</div>':'')+
+        '</div>'+(ic?'<div style="animation:float 2s ease-in-out infinite">'+ST(H[w.hi],22)+'</div>':'')+'</div>';
+    });
+    r+='</div></div>';
+  });
+  r+='</div>';
+  return r;
+}
+
+function egHTML(){
+  var lv=LV[S.cl],w=W[lv.w],hero=H[w.hi];
+  return'<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px">'+
+    '<div style="animation:float 3s ease-in-out infinite">'+ST(hero,58)+'</div>'+
+    '<div style="background:#fff;border-radius:20px;padding:16px;max-width:320px;margin:12px auto;border:3px solid '+w.cl+';box-shadow:0 6px 20px rgba(0,0,0,.2);position:relative">'+
+      '<div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:'+w.cl+';color:#fff;padding:2px 12px;border-radius:10px;font-size:10px;font-weight:700;font-family:Fredoka,sans-serif;white-space:nowrap">📋 EJEMPLO KUMON — Nivel '+(S.cl+1)+'</div>'+
+      '<div style="margin-top:6px;font-family:Fredoka,sans-serif;font-size:16px;color:#333;font-weight:700;margin-bottom:4px">'+lv.eg.t+'</div>'+
+      '<div style="font-size:13px;color:#555;line-height:1.7">'+lv.eg.c+'</div>'+
+      '<button onclick="startPlay()" style="margin-top:12px;padding:10px 24px;border-radius:50px;font-size:15px;font-weight:700;font-family:Fredoka,sans-serif;background:linear-gradient(135deg,'+w.b1+','+w.b2+');color:#fff;box-shadow:0 4px 12px '+w.cl+'50;width:100%">¡Entendido! ✓</button>'+
+    '</div>'+
+    '<div style="font-size:9px;color:#fff8;margin-top:8px">Principio Kumon: Observa antes de practicar</div></div>';
+}
+
+function playHTML(){
+  var lv=LV[S.cl],w=W[lv.w],hero=H[w.hi],it=S.its[S.ei];if(!it)return'';
+  var mn=Math.floor(S.sec/60),s2=('0'+S.sec%60).slice(-2);
+  var mg=S.ok===true?'🎉 '+CH[Math.floor(Math.random()*CH.length)]:S.ok===false?'😅 Otra vez':'💬 ¡Tú puedes!';
+  var ex='';
+
+  if(lv.tp==='pick'){
+    var os=it.o.map(function(v){var bg='#fff',bd='#ddd';if(S.sel===v){bd=S.ok?'#4CAF50':'#f44336';bg=S.ok?'#E8F5E9':'#FFEBEE';}
+      return'<button onclick="ans(\''+v+'\',\''+it.a+'\')" '+(S.ok!==null?'disabled':'')+' style="width:44px;height:44px;border-radius:12px;font-size:20px;font-weight:800;font-family:Fredoka,sans-serif;background:'+bg+';border:3px solid '+bd+';animation:'+(S.sel===v?(S.ok?'pulse .4s':'shake .4s'):'none')+'">'+v+'</button>';}).join('');
+    ex='<div style="font-size:46px;margin-bottom:2px">'+it.img+'</div><div style="font-family:Fredoka,sans-serif;font-size:20px;color:#333;letter-spacing:3px;margin-bottom:2px">'+it.wd+'</div><div style="font-size:11px;color:#888;margin-bottom:8px">¿Con qué vocal empieza?</div><div style="display:flex;gap:6px;justify-content:center">'+os+'</div>';
+  }
+  else if(lv.tp==='build'){
+    var sl=it.sy.map(function(_,i){var p=S.sp[i],dn=S.ok!==null;
+      return'<div style="width:64px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;border:'+(dn?(S.ok?'3px solid #4CAF50':'3px solid #f44336'):'3px dashed #bbb')+';background:'+(dn?(S.ok?'#E8F5E9':'#FFEBEE'):p?'#FFF8E1':'#fafafa')+';font-family:Fredoka,sans-serif;font-size:17px;font-weight:800;color:#333;animation:'+(dn?(S.ok?'pulse .4s':'shake .4s'):'none')+'">'+(dn&&S.ok?it.sy[i]:(p||'___'))+'</div>';}).join('');
+    var os2=S.so.map(function(s,i){var u=S.sp.indexOf(s)>=0;
+      return'<button onclick="'+(u?'':'psy(\''+s+'\')')+'" '+(S.ok!==null||u?'disabled':'')+' style="padding:6px 14px;border-radius:11px;border:2px solid #ddd;background:'+(u?'#eee':'#fff')+';font-size:16px;font-weight:800;font-family:Fredoka,sans-serif;opacity:'+(u?.3:1)+';color:#333">'+s+'</button>';}).join('');
+    ex='<div style="font-size:46px;margin-bottom:3px">'+it.img+'</div><div style="display:flex;gap:5px;justify-content:center;margin-bottom:10px">'+sl+'</div>'+(S.ok===true?'<div style="font-family:Fredoka,sans-serif;font-size:15px;color:#4CAF50;margin-bottom:6px">🎉 ¡'+it.wd+'!</div>':'')+'<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">'+os2+'</div>';
+  }
+  else if(lv.tp==='img'){
+    var os3=it.o.map(function(o,i){var bg='#fff',bd='#eee';if(S.sel===o){bd=S.ok?'#4CAF50':'#f44336';bg=S.ok?'#E8F5E9':'#FFEBEE';}
+      return'<button onclick="ans(\''+o+'\',\''+it.a+'\')" '+(S.ok!==null?'disabled':'')+' style="width:64px;height:64px;border-radius:16px;font-size:30px;background:'+bg+';border:3px solid '+bd+';box-shadow:0 2px 6px rgba(0,0,0,.05);animation:'+(S.sel===o?(S.ok?'pulse .4s':'shake .4s'):'none')+'">'+o+'</button>';}).join('');
+    ex='<div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:800;color:#333;letter-spacing:3px;margin-bottom:3px">'+it.wd+'</div><div style="font-size:11px;color:#888;margin-bottom:9px">¿Cuál dibujo es?</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+os3+'</div>';
+  }
+  else if(lv.tp==='sent'){
+    var ds=it.t.replace('___',S.ok!==null?(S.ok?'✅'+it.a:'❌'+S.sel):'______');
+    var os4=it.o.map(function(o,i){var bg='#fff',bd='#ddd';if(S.sel===o){bd=S.ok?'#4CAF50':'#f44336';bg=S.ok?'#E8F5E9':'#FFEBEE';}
+      return'<button onclick="ans(\''+o+'\',\''+it.a+'\')" '+(S.ok!==null?'disabled':'')+' style="padding:8px 14px;border-radius:12px;font-size:13px;font-weight:800;font-family:Fredoka,sans-serif;background:'+bg+';border:3px solid '+bd+';animation:'+(S.sel===o?(S.ok?'pulse .4s':'shake .4s'):'none')+'">'+o+'</button>';}).join('');
+    ex='<div style="font-size:38px;margin-bottom:3px">'+it.img+'</div><div style="background:#f9f9f9;padding:8px 11px;border-radius:12px;border:2px solid #eee;font-size:14px;color:#333;font-weight:700;line-height:1.6;margin-bottom:10px">'+ds+'</div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">'+os4+'</div>';
+  }
+  else if(lv.tp==='tf'){
+    var os5=[true,false].map(function(v){var bg='#fff',bd='#ddd';if(S.sel===v){bd=S.ok?'#4CAF50':'#f44336';bg=S.ok?'#E8F5E9':'#FFEBEE';}
+      return'<button onclick="ans('+v+','+it.a+')" '+(S.ok!==null?'disabled':'')+' style="width:96px;height:48px;border-radius:13px;font-size:15px;font-weight:800;font-family:Fredoka,sans-serif;background:'+bg+';border:3px solid '+bd+';color:'+(v?'#4CAF50':'#f44336')+';animation:'+(S.sel===v?(S.ok?'pulse .4s':'shake .4s'):'none')+'">'+(v?'✅ SÍ':'❌ NO')+'</button>';}).join('');
+    ex='<div style="background:#FFFDE7;padding:11px 13px;border-radius:13px;border:2px solid #FFD54F;font-size:15px;color:#333;font-weight:700;line-height:1.7;margin-bottom:12px">'+it.t+'</div><div style="display:flex;gap:12px;justify-content:center">'+os5+'</div>';
+  }
+  else if(lv.tp==='read'){
+    var os6=it.o.map(function(o,i){var bg='#fff',bd='#ddd';if(S.sel===o){bd=S.ok?'#4CAF50':'#f44336';bg=S.ok?'#E8F5E9':'#FFEBEE';}
+      return'<button onclick="ans(\''+o.replace(/'/g,"\\'")+'\',\''+it.a.replace(/'/g,"\\'")+'\')" '+(S.ok!==null?'disabled':'')+' style="padding:8px 13px;border-radius:11px;font-size:13px;font-weight:700;font-family:Fredoka,sans-serif;background:'+bg+';border:3px solid '+bd+';text-align:left;animation:'+(S.sel===o?(S.ok?'pulse .4s':'shake .4s'):'none')+'">'+o+'</button>';}).join('');
+    ex='<div style="background:#FFFDE7;border-radius:13px;padding:9px 11px;border:2px solid #FFD54F;font-size:12px;color:#333;line-height:1.7;text-align:left;margin-bottom:9px">📖 '+it.st+'</div><div style="font-family:Fredoka,sans-serif;font-size:13px;color:#555;font-weight:700;margin-bottom:7px">'+it.q+'</div><div style="display:flex;flex-direction:column;gap:6px;max-width:260px;margin:0 auto">'+os6+'</div>';
+  }
+
+  return'<div class="ct">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'+
+      '<button onclick="bk()" style="padding:4px 10px;border-radius:7px;border:2px solid #ddd;background:#fff;font-size:10px;color:#888">← Mapa</button>'+
+      '<div style="font-family:Fredoka,sans-serif;font-size:11px;color:'+(S.sec>120?'#f44336':'#4CAF50')+';background:#fff;padding:2px 8px;border-radius:6px;border:2px solid #eee">⏱️'+mn+':'+s2+'</div>'+
+      '<div style="font-family:Fredoka,sans-serif;color:#4CAF50;font-size:12px">✓'+S.cor+'/'+S.its.length+'</div></div>'+
+    '<div style="margin-bottom:4px"><div style="display:flex;justify-content:space-between;margin-bottom:1px">'+
+      '<span style="font-size:8px;font-weight:700;color:'+w.cl+';font-family:Fredoka,sans-serif">'+w.em+' '+lv.nm+'</span>'+
+      '<span style="font-size:8px;font-weight:700;color:'+w.cl+';font-family:Fredoka,sans-serif">'+(S.ei+1)+'/'+S.its.length+'</span></div>'+
+      '<div style="width:100%;height:5px;background:#e8e8e8;border-radius:3px"><div style="width:'+((S.ei+1)/S.its.length*100)+'%;height:100%;border-radius:3px;background:linear-gradient(90deg,'+w.b1+','+w.b2+');transition:width .3s"></div></div></div>'+
+    '<div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:6px">'+
+      '<div style="transform:scale(.55)">'+ST(hero,46)+'</div>'+
+      '<div style="background:#fff;border-radius:11px;padding:4px 9px;font-size:11px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.04);border:1px solid #eee;max-width:170px;color:'+(S.ok===true?'#4CAF50':S.ok===false?'#f44336':'#666')+'">'+mg+'</div></div>'+
+    '<div style="background:#fff;border-radius:16px;padding:12px;border:2px solid #eee;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center">'+ex+'</div></div>';
+}
+
+function resHTML(){
+  var lv=LV[S.cl],w=W[lv.w],hero=H[w.hi];
+  var pct=S.tot>0?Math.round(S.cor/S.tot*100):0,ps=pct>=80,st=pct>=95?3:pct>=80?2:pct>=60?1:0;
+  var mn=Math.floor(S.sec/60),s2=('0'+S.sec%60).slice(-2);
+  return'<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px">'+
+    '<div style="animation:bounceIn .5s">'+ST(hero,60)+'</div>'+
+    '<h2 style="font-family:Fredoka,sans-serif;font-size:22px;color:#fff;margin-top:8px;text-shadow:0 2px 6px rgba(0,0,0,.3)">'+(ps?'🎉 ¡Nivel Dominado!':'💪 ¡Sigue Practicando!')+'</h2>'+
+    '<div style="background:#fff;border-radius:16px;padding:12px;max-width:230px;margin:8px auto;border:3px solid '+(ps?'#4CAF50':'#FF8C00')+'">'+
+      '<div style="font-size:34px;font-family:Fredoka,sans-serif;font-weight:800;color:'+(ps?'#2E7D32':'#E65100')+'">'+pct+'%</div>'+
+      '<div style="font-size:11px;color:#888">'+S.cor+'/'+S.tot+' · '+mn+':'+s2+'</div>'+
+      '<div style="font-size:22px;margin:2px 0">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div>'+
+      '<div style="width:100%;height:6px;background:#eee;border-radius:3px"><div style="width:'+pct+'%;height:100%;border-radius:3px;background:'+(ps?'linear-gradient(90deg,#4CAF50,#2E7D32)':'linear-gradient(90deg,#FF8C00,#E65100)')+'"></div></div>'+
+      '<div style="font-size:9px;color:#aaa;margin-top:3px">80% para avanzar</div></div>'+
+    '<div style="display:flex;gap:8px;margin-top:12px">'+
+      (!ps?'<button onclick="retry()" style="padding:9px 20px;border-radius:50px;background:linear-gradient(135deg,#FF8C00,#FFD700);color:#1a1a2e;font-size:14px;font-weight:700;font-family:Fredoka,sans-serif">🔄 Repetir</button>':'')+
+      '<button onclick="done('+ps+','+st+')" style="padding:9px 20px;border-radius:50px;background:'+(ps?'linear-gradient(135deg,#4CAF50,#2E7D32)':'#fff2')+';color:#fff;font-size:14px;font-weight:700;font-family:Fredoka,sans-serif;border:'+(ps?'none':'2px solid #fff3')+'">'+(ps?'→ Continuar':'🗺️ Mapa')+'</button></div></div>';
+}
+
+// === ACTIONS ===
+function selLv(i){S.cl=i;var lv=LV[i];S.its=sh(lv.it.slice());S.ei=0;S.cor=0;S.tot=0;S.sel=null;S.ok=null;S.sec=0;S.sp=[];S.so=[];
+  if(lv.tp==='build')S.so=sh(S.its[0].sy.concat(S.its[0].x||[]));
+  S.sc='eg';R();}
+
+function startPlay(){S.sc='play';clearInterval(tmr);tmr=setInterval(function(){S.sec++;R();},1000);prp();R();}
+
+function prp(){var it=S.its[S.ei];if(it&&it.sy){S.so=sh(it.sy.concat(it.x||[]));S.sp=[];}}
+
+function ans(s,c){
+  if(S.ok!==null)return;S.sel=s;S.tot++;S.ok=(s===c)||(s==c);if(S.ok)S.cor++;R();
+  setTimeout(function(){if(S.ei<S.its.length-1){S.ei++;S.sel=null;S.ok=null;prp();}
+    else{clearInterval(tmr);S.sc='res';}R();},S.ok?600:1000);
+}
+
+function psy(s){if(S.ok!==null)return;var it=S.its[S.ei];S.sp.push(s);
+  if(S.sp.length===it.sy.length){ans(S.sp.join(''),it.wd);S.sp=[];}else R();}
+
+function bk(){clearInterval(tmr);S.sc='map';R();}
+
+function retry(){var lv=LV[S.cl];S.its=sh(lv.it.slice());S.ei=0;S.cor=0;S.tot=0;S.sel=null;S.ok=null;S.sec=0;S.sp=[];S.so=[];S.sc='eg';R();}
+
+function done(ps,st){if(ps){S.stars[S.cl]=Math.max(S.stars[S.cl]||0,st);}S.sc='map';S.cl=null;R();}
+
+// INIT
+R();
+</script>
+</body>
+</html>
