@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Super Aprende">
+  <title>Super Aprende - Método Kumon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(170deg, #FFF6E9 0%, #F0E6FF 40%, #E0F4FF 70%, #E8FFE8 100%);
+      overflow-x: hidden;
+    }
+    button { font-family: 'Fredoka', sans-serif; border: none; cursor: pointer; transition: all 0.2s; }
+    button:active { transform: scale(0.95) !important; }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes sparkle { 0%, 100% { opacity: 0.3; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+    @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .container { max-width: 520px; margin: 0 auto; padding: 0 12px 30px; }
+    .back-btn { padding: 6px 14px; border-radius: 10; border: 2px solid #ddd; background: #fff; font-size: 13px; color: #888; border-radius: 10px; }
+    .action-btn { padding: 12px 28px; border-radius: 16px; color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .card { background: #fff; border-radius: 18px; padding: 16px; }
+
+    .super-thing {
+      display: flex; flex-direction: column; align-items: center; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .super-thing-body {
+      border-radius: 50% 50% 45% 45%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .super-thing-spark {
+      position: absolute; top: -5px; right: -1px; background: #fff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .super-thing-name {
+      font-size: 10px; font-weight: 800; text-shadow: 0 1px 1px rgba(0,0,0,0.08);
+      margin-top: 3px; font-family: 'Fredoka', sans-serif;
+    }
+
+    .option-btn {
+      border-radius: 14px; font-weight: 700; font-family: 'Fredoka', sans-serif;
+      transition: all 0.2s; color: #333;
+    }
+    .option-btn.correct { border-color: #77DD77 !important; background: #E0FFE0 !important; }
+    .option-btn.wrong { border-color: #FF6B6B !important; background: #FFE0E0 !important; animation: shake 0.3s; }
+
+    .progress-bar-track { width: 100%; height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; border-radius: 5px; transition: width 0.5s ease; }
+
+    .level-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.3s; }
+    .level-badge-icon {
+      width: 48px; height: 48px; border-radius: 14px; display: flex;
+      align-items: center; justify-content: center; font-size: 22px;
+    }
+
+    .home-card {
+      width: 100%; max-width: 360px; padding: 18px 20px; border-radius: 20px;
+      display: flex; align-items: center; gap: 14px; transition: all 0.2s;
+    }
+    .home-card:hover { transform: scale(1.02); }
+  </style>
+</head>
+<body>
+  <div class="container" id="app"></div>
+
+  <script>
+    // ===== DATA =====
+    const CHARACTERS = [
+      { name: "Rayo", emoji: "⚡", color: "#FFD700", bg: "#FFF3CD", eyes: "😎" },
+      { name: "Burbuja", emoji: "🫧", color: "#7EC8E3", bg: "#D6F0FF", eyes: "🥰" },
+      { name: "Fueguito", emoji: "🔥", color: "#FF6B6B", bg: "#FFE0E0", eyes: "😤" },
+      { name: "Estrellita", emoji: "⭐", color: "#FFB347", bg: "#FFF0D6", eyes: "🤩" },
+      { name: "Hojita", emoji: "🍃", color: "#77DD77", bg: "#E0FFE0", eyes: "😊" },
+      { name: "Lunita", emoji: "🌙", color: "#C3A6FF", bg: "#EDE0FF", eyes: "😴" },
+    ];
+
+    const READING_LEVELS = {
+      "1A": { name: "Vocales", desc: "Reconocer vocales", icon: "🅰️", color: "#77DD77" },
+      "A": { name: "Sílabas", desc: "Formar sílabas simples", icon: "🧩", color: "#7EC8E3" },
+      "B": { name: "Palabras", desc: "Leer palabras completas", icon: "📝", color: "#FFB347" },
+      "C": { name: "Oraciones", desc: "Completar oraciones", icon: "📖", color: "#C3A6FF" },
+    };
+
+    const MATH_LEVELS = {
+      "1A": { name: "Contar", desc: "Contar objetos 1-5", icon: "🔢", color: "#77DD77" },
+      "A": { name: "Sumas", desc: "Sumas hasta 10", icon: "➕", color: "#7EC8E3" },
+      "B": { name: "Restas", desc: "Restas hasta 10", icon: "➖", color: "#FFB347" },
+      "C": { name: "Mixto", desc: "Sumas y restas hasta 20", icon: "🧮", color: "#C3A6FF" },
+    };
+
+    const READING_DATA = {
+      "1A": {
+        example: { title: "Las Vocales", content: "Las vocales son: A, E, I, O, U. Cada palabra tiene vocales. 'A-be-ja' empieza con A. ¡Escucha el sonido!" },
+        exercises: [
+          { type:"identify", question:"¿Con qué vocal empieza?", img:"🐝", word:"ABEJA", answer:"A", options:["A","E","I","O","U"] },
+          { type:"identify", question:"¿Con qué vocal empieza?", img:"⭐", word:"ESTRELLA", answer:"E", options:["A","E","I","O","U"] },
+          { type:"identify", question:"¿Con qué vocal empieza?", img:"⛪", word:"IGLESIA", answer:"I", options:["A","E","I","O","U"] },
+          { type:"identify", question:"¿Con qué vocal empieza?", img:"👁️", word:"OJO", answer:"O", options:["A","E","I","O","U"] },
+          { type:"identify", question:"¿Con qué vocal empieza?", img:"🍇", word:"UVA", answer:"U", options:["A","E","I","O","U"] },
+          { type:"identify", question:"¿Con qué vocal empieza?", img:"🌊", word:"AGUA", answer:"A", options:["A","E","I","O","U"] },
+          { type:"identify", question:"¿Con qué vocal empieza?", img:"🐘", word:"ELEFANTE", answer:"E", options:["A","E","I","O","U"] },
+          { type:"identify", question:"¿Con qué vocal empieza?", img:"🏝️", word:"ISLA", answer:"I", options:["A","E","I","O","U"] },
+        ],
+      },
+      "A": {
+        example: { title: "Sílabas Simples", content: "Una sílaba es un golpe de voz. MA + MÁ = MAMÁ. PA + PÁ = PAPÁ. ¡Junta las sílabas para formar palabras!" },
+        exercises: [
+          { type:"syllable", img:"🐱", syllables:["GA","TO"], word:"GATO", distractors:["PA","LU"] },
+          { type:"syllable", img:"🏠", syllables:["CA","SA"], word:"CASA", distractors:["ME","RI"] },
+          { type:"syllable", img:"🌙", syllables:["LU","NA"], word:"LUNA", distractors:["TO","PE"] },
+          { type:"syllable", img:"🐶", syllables:["PE","RRO"], word:"PERRO", distractors:["GA","SI"] },
+          { type:"syllable", img:"🦆", syllables:["PA","TO"], word:"PATO", distractors:["RA","MI"] },
+          { type:"syllable", img:"🐸", syllables:["RA","NA"], word:"RANA", distractors:["SO","TE"] },
+          { type:"syllable", img:"🍲", syllables:["SO","PA"], word:"SOPA", distractors:["NI","GA"] },
+          { type:"syllable", img:"🖐️", syllables:["MA","NO"], word:"MANO", distractors:["PI","RE"] },
+        ],
+      },
+      "B": {
+        example: { title: "Leer Palabras", content: "Ya conoces las sílabas. Ahora lee la palabra completa y encuentra el dibujo. ¡Tú puedes!" },
+        exercises: [
+          { type:"match", word:"MARIPOSA", correct:"🦋", options:["🦋","🐛","🐝","🐞"] },
+          { type:"match", word:"CABALLO", correct:"🐴", options:["🐮","🐴","🐶","🐱"] },
+          { type:"match", word:"TORTUGA", correct:"🐢", options:["🐸","🐊","🐢","🦎"] },
+          { type:"match", word:"MANZANA", correct:"🍎", options:["🍊","🍋","🍎","🍐"] },
+          { type:"match", word:"CORAZÓN", correct:"❤️", options:["⭐","❤️","💎","🌙"] },
+          { type:"match", word:"ESTRELLA", correct:"⭐", options:["🌙","☀️","⭐","💫"] },
+          { type:"match", word:"ÁRBOL", correct:"🌳", options:["🌺","🌳","🌵","🍀"] },
+          { type:"match", word:"HELADO", correct:"🍦", options:["🍰","🧁","🍦","🍩"] },
+        ],
+      },
+      "C": {
+        example: { title: "Completar Oraciones", content: "Lee la oración y elige la palabra que falta. Fíjate en el dibujo. Ejemplo: 'El ___ es rojo' → ¡TOMATE!" },
+        exercises: [
+          { type:"sentence", sentence:"El ___ brilla en el cielo.", img:"☀️", answer:"SOL", options:["SOL","MAR","PEZ","RÍO"] },
+          { type:"sentence", sentence:"Mi ___ se llama Firulais.", img:"🐶", answer:"PERRO", options:["GATO","PERRO","PATO","RANA"] },
+          { type:"sentence", sentence:"La ___ es de color rojo.", img:"🍎", answer:"MANZANA", options:["PERA","UVA","MANZANA","FRESA"] },
+          { type:"sentence", sentence:"Me gusta tomar ___ caliente.", img:"🍲", answer:"SOPA", options:["SOPA","AGUA","LECHE","JUGO"] },
+          { type:"sentence", sentence:"La ___ sale de noche.", img:"🌙", answer:"LUNA", options:["LUNA","NUBE","LLUVIA","VELA"] },
+          { type:"sentence", sentence:"El ___ nada en el agua.", img:"🐟", answer:"PEZ", options:["AVE","PEZ","OSO","GATO"] },
+          { type:"sentence", sentence:"Escribo con mi ___.", img:"✏️", answer:"LÁPIZ", options:["GOMA","LÁPIZ","LIBRO","MESA"] },
+          { type:"sentence", sentence:"Las ___ vuelan en el jardín.", img:"🦋", answer:"MARIPOSAS", options:["RANAS","MARIPOSAS","TORTUGAS","PIEDRAS"] },
+        ],
+      },
+    };
+
+    const MATH_EXAMPLES = {
+      "1A": { title: "Aprender a Contar", content: "Cuenta los objetos de colores: 🔴🔴🔴 = 3 bolitas rojas. 🔵🔵 = 2 bolitas azules. Juntas: 3 + 2 = 5" },
+      "A": { title: "Sumas hasta 10", content: "Sumar es juntar. 🟢🟢🟢 (3) + 🟡🟡 (2) = 5 en total. ¡Cuenta todos los círculos!" },
+      "B": { title: "Restas hasta 10", content: "Restar es quitar. Si tienes 🔴🔴🔴🔴🔴 (5) y quitas 🔴🔴 (2), quedan 🔴🔴🔴 = 3" },
+      "C": { title: "Sumas y Restas", content: "Fíjate en el signo: + es juntar, − es quitar. Lee despacio y piensa antes de responder." },
+    };
+
+    const COLORS_MAP = {
+      rojo: { color:"#FF6B6B", bg:"#FFE0E0", emoji:"🔴" },
+      azul: { color:"#7EC8E3", bg:"#D6F0FF", emoji:"🔵" },
+      verde: { color:"#77DD77", bg:"#E0FFE0", emoji:"🟢" },
+      amarillo: { color:"#FFD700", bg:"#FFF3CD", emoji:"🟡" },
+      morado: { color:"#C3A6FF", bg:"#EDE0FF", emoji:"🟣" },
+      naranja: { color:"#FFB347", bg:"#FFF0D6", emoji:"🟠" },
+    };
+    const colorKeys = Object.keys(COLORS_MAP);
+
+    const MASTERY = 0.8;
+    const CHEERS = ["¡Genial!", "¡Súper!", "¡Increíble!", "¡Bravo!", "¡Fantástico!", "¡Excelente!"];
+
+    // ===== STATE =====
+    let state = {
+      screen: "home",
+      moduleType: null,
+      currentLevel: 0,
+      completedLevels: { reading: [], math: [] },
+      showExample: true,
+      exerciseIdx: 0,
+      exercises: [],
+      correct: 0,
+      total: 0,
+      selected: null,
+      isCorrect: null,
+      seconds: 0,
+      timerRunning: false,
+      done: false,
+      syllablePicks: [],
+      shuffledSyllables: [],
+    };
+
+    let timerInterval = null;
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    function genMathExercises(level) {
+      const exercises = [];
+      for (let i = 0; i < 8; i++) {
+        const c1 = colorKeys[Math.floor(Math.random() * colorKeys.length)];
+        let c2 = colorKeys[Math.floor(Math.random() * colorKeys.length)];
+        while (c2 === c1) c2 = colorKeys[Math.floor(Math.random() * colorKeys.length)];
+        let a, b, isAdd;
+        if (level === "1A") { a = Math.floor(Math.random()*4)+1; b = Math.floor(Math.random()*3)+1; isAdd = true; }
+        else if (level === "A") { a = Math.floor(Math.random()*6)+2; b = Math.floor(Math.random()*5)+1; isAdd = true; }
+        else if (level === "B") { a = Math.floor(Math.random()*7)+3; b = Math.floor(Math.random()*(a-1))+1; isAdd = false; }
+        else { a = Math.floor(Math.random()*10)+5; b = Math.floor(Math.random()*8)+1; isAdd = Math.random()>0.4; if(!isAdd&&b>a)[a,b]=[b,a]; }
+        const answer = isAdd ? a+b : a-b;
+        const wrongs = new Set();
+        while(wrongs.size<3){ const w=answer+Math.floor(Math.random()*5)-2; if(w!==answer&&w>=0)wrongs.add(w); }
+        exercises.push({ a, b, isAdd, answer, c1, c2, options: shuffle([answer,...wrongs]) });
+      }
+      return exercises;
+    }
+
+    // ===== RENDER HELPERS =====
+    function renderSuperThing(char, size = 50) {
+      return `
+        <div class="super-thing" style="width:${size}px;">
+          <div class="super-thing-body" style="width:${size}px;height:${size}px;
+            background:radial-gradient(circle at 35% 35%, ${char.bg}, ${char.color});
+            border:3px solid ${char.color};">
+            <div style="font-size:${size*0.24}px;margin-top:-3px">${char.eyes}</div>
+            <div style="font-size:${size*0.28}px;margin-top:-2px">${char.emoji}</div>
+            <div class="super-thing-spark" style="width:${size*0.2}px;height:${size*0.2}px;font-size:${size*0.16}px">✨</div>
+          </div>
+          <span class="super-thing-name" style="color:${char.color}">${char.name}</span>
+        </div>
+      `;
+    }
+
+    function renderProgressBar(current, total, color, label) {
+      return `
+        <div style="width:100%;margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+            <span style="font-size:11px;font-weight:700;color:#666;font-family:'Fredoka',sans-serif">${label}</span>
+            <span style="font-size:11px;font-weight:700;color:${color};font-family:'Fredoka',sans-serif">${current}/${total}</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" style="width:${(current/total)*100}%;background:linear-gradient(90deg,${color},${color}cc)"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ===== SCREENS =====
+    function renderHome() {
+      const chars = CHARACTERS.map((c,i) =>
+        `<div style="animation:float ${2+i*0.3}s ease-in-out infinite;animation-delay:${i*0.2}s">${renderSuperThing(c, 48)}</div>`
+      ).join('');
+
+      const sparkles = ["✨","⚡","🌟","💫"].map((s,i) =>
+        `<span style="position:absolute;top:${[5,-5,0,10][i]}px;left:${15+i*22}%;font-size:16px;animation:sparkle ${1.5+i*0.3}s infinite;animation-delay:${i*0.4}s">${s}</span>`
+      ).join('');
+
+      return `
+        <div style="text-align:center;padding-top:24px">
+          <div style="position:relative;margin-bottom:4px">
+            ${sparkles}
+            <h1 style="font-family:'Fredoka',sans-serif;font-size:32px;font-weight:700;
+              background:linear-gradient(135deg,#FF6B6B,#FFB347,#77DD77,#7EC8E3,#C3A6FF);
+              -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2px">
+              Super Aprende
+            </h1>
+            <div style="font-size:12px;color:#B8860B;font-family:'Fredoka',sans-serif;
+              background:#FFF3CD;display:inline-block;padding:2px 12px;border-radius:8px;
+              border:1px solid #FFD70050;font-weight:600">🏫 Método Kumon</div>
+            <p style="font-size:13px;color:#999;font-weight:600;margin-top:4px">
+              ¡Aprende paso a paso con los Super Things! 🦸‍♂️
+            </p>
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:6px;margin-bottom:20px;flex-wrap:wrap">
+            ${chars}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+            <button class="home-card" onclick="startModule('reading')"
+              style="border:3px solid #FF6B6B;background:linear-gradient(135deg,#FF6B6B15,#FF6B6B08);box-shadow:0 4px 16px #FF6B6B20">
+              <div style="font-size:38px">📖</div>
+              <div style="text-align:left;flex:1">
+                <div style="font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;color:#FF6B6B">Aprende a Leer</div>
+                <div style="font-size:12px;color:#888;margin-top:2px">Vocales → Sílabas → Palabras → Oraciones</div>
+                <div style="font-size:10px;color:#aaa;background:#f5f5f5;display:inline-block;padding:1px 8px;border-radius:6px;margin-top:4px">📊 4 niveles progresivos</div>
+              </div>
+            </button>
+
+            <button class="home-card" onclick="startModule('math')"
+              style="border:3px solid #7EC8E3;background:linear-gradient(135deg,#7EC8E315,#7EC8E308);box-shadow:0 4px 16px #7EC8E320">
+              <div style="font-size:38px">🔢</div>
+              <div style="text-align:left;flex:1">
+                <div style="font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;color:#7EC8E3">Sumas y Restas</div>
+                <div style="font-size:12px;color:#888;margin-top:2px">Contar → Sumar → Restar → Mixto</div>
+                <div style="font-size:10px;color:#aaa;background:#f5f5f5;display:inline-block;padding:1px 8px;border-radius:6px;margin-top:4px">📊 4 niveles por colores</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="card" style="margin-top:24px;text-align:left;max-width:360px;margin-left:auto;margin-right:auto;border:2px solid #eee">
+            <div style="font-family:'Fredoka',sans-serif;font-size:16px;color:#444;font-weight:700;margin-bottom:8px;text-align:center">
+              🇯🇵 ¿Qué es el Método Kumon?
+            </div>
+            <div style="font-size:12px;color:#666;line-height:1.7">
+              <div style="margin-bottom:6px"><strong style="color:#FF6B6B">📋 Ejemplo primero:</strong> Aprende observando antes de practicar.</div>
+              <div style="margin-bottom:6px"><strong style="color:#FFB347">📈 Progresión gradual:</strong> Pequeños pasos, sin saltar niveles.</div>
+              <div style="margin-bottom:6px"><strong style="color:#77DD77">🎯 Dominio al 80%:</strong> Domina cada nivel para avanzar.</div>
+              <div style="margin-bottom:6px"><strong style="color:#7EC8E3">⏱️ Velocidad + Precisión:</strong> Ejercicios cronometrados.</div>
+              <div><strong style="color:#C3A6FF">🔄 Repetición:</strong> Repite para consolidar el aprendizaje.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;font-size:11px;color:#bbb">Hecho con 💖 para pequeños Super Heroes</div>
+        </div>
+      `;
+    }
+
+    function renderModuleSelect() {
+      const levels = state.moduleType === 'reading' ? READING_LEVELS : MATH_LEVELS;
+      const levelKeys = Object.keys(levels);
+      const completed = state.completedLevels[state.moduleType];
+      const currentKey = levelKeys[state.currentLevel];
+      const currentData = levels[currentKey];
+      const guide = CHARACTERS[state.moduleType === 'reading' ? 1 : 0];
+      const emoji = state.moduleType === 'reading' ? '📖' : '🔢';
+      const title = state.moduleType === 'reading' ? 'Aprende a Leer' : 'Sumas y Restas';
+
+      const levelsHtml = levelKeys.map((key, i) => {
+        const d = levels[key];
+        const isActive = i === state.currentLevel;
+        const isDone = completed.includes(key);
+        const connector = i < levelKeys.length - 1 ?
+          `<div style="width:20px;height:3px;background:${isDone ? '#77DD77' : '#ddd'};border-radius:2px;margin-top:-16px"></div>` : '';
+
+        return `
+          <div style="display:flex;align-items:center;gap:4px">
+            <div onclick="${i <= completed.length ? `selectLevel(${i})` : ''}" style="cursor:${i <= completed.length ? 'pointer' : 'default'}">
+              <div class="level-badge" style="opacity:${isActive ? 1 : isDone ? 0.7 : 0.35};transform:${isActive ? 'scale(1.1)' : 'scale(1)'}">
+                <div class="level-badge-icon" style="
+                  background:${isDone ? '#E0FFE0' : isActive ? d.color + '20' : '#f5f5f5'};
+                  border:3px solid ${isDone ? '#77DD77' : isActive ? d.color : '#ddd'};
+                  box-shadow:${isActive ? '0 3px 12px ' + d.color + '40' : 'none'}">
+                  ${isDone ? '✅' : d.icon}
+                </div>
+                <span style="font-size:9px;font-weight:800;color:${isActive ? d.color : '#999'};font-family:'Fredoka',sans-serif">Nivel ${key}</span>
+                <span style="font-size:8px;color:#aaa">${d.name}</span>
+              </div>
+            </div>
+            ${connector}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div style="text-align:center;padding-top:16px">
+          <button class="back-btn" onclick="goHome()" style="margin-bottom:12px">← Menú</button>
+          <h2 style="font-family:'Fredoka',sans-serif;color:${currentData.color};font-size:24px;margin-bottom:2px">${emoji} ${title}</h2>
+          <div style="font-size:11px;color:#999;background:#fff;display:inline-block;padding:3px 12px;border-radius:8px;border:1px solid #eee;margin-bottom:16px">
+            📘 Método Kumon: Domina cada nivel antes de avanzar
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+            ${levelsHtml}
+          </div>
+
+          <div class="card" style="max-width:340px;margin:0 auto 16px;border:3px solid ${currentData.color};box-shadow:0 4px 16px ${currentData.color}20">
+            <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px">
+              ${renderSuperThing(guide, 55)}
+              <div style="text-align:left">
+                <div style="font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;color:${currentData.color}">
+                  Nivel ${currentKey}: ${currentData.name}
+                </div>
+                <div style="font-size:13px;color:#888">${currentData.desc}</div>
+              </div>
+            </div>
+            <div style="background:#f8f8f8;border-radius:12px;padding:8px 12px;font-size:12px;color:#777;margin-bottom:14px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span>📊 Ejercicios: 8</span><span>🎯 Meta: 80%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span>⏱️ Cronometrado</span><span>📋 Ejemplo guía</span>
+              </div>
+            </div>
+            <button class="action-btn" onclick="startPlaying()"
+              style="background:linear-gradient(135deg,${currentData.color},${currentData.color}cc);width:100%;font-size:18px;padding:14px 20px">
+              ${completed.includes(currentKey) ? '🔄 Repetir Nivel' : '▶️ ¡Comenzar!'}
+            </button>
+          </div>
+
+          <div style="background:#FFFBF0;border-radius:14px;padding:10px 16px;border:2px solid #FFD70040;max-width:340px;margin:0 auto">
+            <div style="font-size:12px;font-weight:700;color:#B8860B;font-family:'Fredoka',sans-serif;margin-bottom:4px">🏫 Principios Kumon:</div>
+            <div style="font-size:11px;color:#996600;line-height:1.5;text-align:left">
+              ✅ Ejemplo guía (autoaprendizaje)<br>
+              ✅ Progresión gradual por niveles<br>
+              ✅ 80% de dominio para avanzar<br>
+              ✅ Cronometrado (velocidad + precisión)<br>
+              ✅ Repetición para consolidar
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExample() {
+      const levels = state.moduleType === 'reading' ? READING_LEVELS : MATH_LEVELS;
+      const levelKeys = Object.keys(levels);
+      const levelKey = levelKeys[state.currentLevel];
+      const levelData = levels[levelKey];
+      const example = state.moduleType === 'reading'
+        ? READING_DATA[levelKey]?.example
+        : MATH_EXAMPLES[levelKey];
+
+      return `
+        <div style="text-align:center;padding:16px">
+          <button class="back-btn" onclick="backToModule()">← Atrás</button>
+          <div style="margin-top:12px">${renderSuperThing(CHARACTERS[0], 60)}</div>
+          <div style="background:#fff;border-radius:18px;padding:20px;margin:16px auto;border:3px solid ${levelData.color};max-width:380px;position:relative;box-shadow:0 4px 20px ${levelData.color}30">
+            <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:${levelData.color};color:#fff;padding:3px 14px;border-radius:10px;font-size:12px;font-weight:700;font-family:'Fredoka',sans-serif">📋 EJEMPLO GUÍA</div>
+            <div style="margin-top:8px;font-family:'Fredoka',sans-serif;font-size:16px;color:#444;font-weight:600;margin-bottom:8px">${example.title}</div>
+            <div style="font-size:14px;color:#666;line-height:1.6">${example.content}</div>
+            <button class="action-btn" onclick="startExercises()" style="margin-top:12px;background:${levelData.color}">¡Entendido! ✓</button>
+          </div>
+          <div style="font-size:11px;color:#aaa">Principio Kumon: Aprende con el ejemplo antes de practicar</div>
+        </div>
+      `;
+    }
+
+    function renderExercise() {
+      const levels = state.moduleType === 'reading' ? READING_LEVELS : MATH_LEVELS;
+      const levelKeys = Object.keys(levels);
+      const levelKey = levelKeys[state.currentLevel];
+      const levelData = levels[levelKey];
+      const guide = CHARACTERS[state.exerciseIdx % CHARACTERS.length];
+      const ex = state.exercises[state.exerciseIdx];
+      if (!ex) return '';
+
+      const mins = Math.floor(state.seconds / 60);
+      const secs = (state.seconds % 60).toString().padStart(2, '0');
+
+      let msg = "💬 ¡Tú puedes!";
+      if (state.isCorrect === true) msg = "🎉 ¡Muy bien!";
+      else if (state.isCorrect === false) msg = "😅 Intenta otra vez";
+
+      let exerciseHtml = '';
+      if (state.moduleType === 'reading') {
+        exerciseHtml = renderReadingExercise(ex);
+      } else {
+        exerciseHtml = renderMathExercise(ex);
+      }
+
+      return `
+        <div style="text-align:center;padding:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <button class="back-btn" onclick="backToModule()">← Atrás</button>
+            <div style="display:flex;align-items:center;gap:4px;font-family:'Fredoka',sans-serif;font-size:16px;
+              color:${state.timerRunning?(state.seconds>120?'#FF6B6B':'#77DD77'):'#999'};
+              background:#fff;padding:4px 10px;border-radius:8px;border:2px solid ${state.timerRunning?'#77DD77':'#ddd'}">
+              ⏱️ ${mins}:${secs}
+            </div>
+            <div style="font-family:'Fredoka',sans-serif;color:#77DD77;font-size:16px">✓ ${state.correct}</div>
+          </div>
+
+          ${renderProgressBar(state.exerciseIdx + 1, state.exercises.length, levelData.color, `Nivel ${levelKey}: ${levelData.name}`)}
+
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px">
+            ${renderSuperThing(guide, 50)}
+            <div style="background:#fff;border-radius:14px;padding:6px 14px;border:2px solid ${guide.color};font-size:13px;color:#555;max-width:180px">
+              ${msg}
+            </div>
+          </div>
+
+          ${exerciseHtml}
+        </div>
+      `;
+    }
+
+    function renderReadingExercise(ex) {
+      if (ex.type === 'identify') {
+        const opts = ex.options.map(opt => {
+          let cls = '';
+          if (state.selected === opt) cls = state.isCorrect ? 'correct' : 'wrong';
+          return `<button class="option-btn ${cls}" onclick="answer('${opt}','${ex.answer}')"
+            ${state.isCorrect !== null ? 'disabled' : ''}
+            style="width:56px;height:56px;border-radius:14px;font-size:24px;font-weight:800;
+            border:3px solid ${state.selected===opt?(state.isCorrect?'#77DD77':'#FF6B6B'):'#ddd'};
+            background:${state.selected===opt?(state.isCorrect?'#E0FFE0':'#FFE0E0'):'#fff'}">${opt}</button>`;
+        }).join('');
+
+        return `
+          <div style="font-size:56px;margin-bottom:4px">${ex.img}</div>
+          <div style="font-family:'Fredoka',sans-serif;font-size:22px;color:#555;margin-bottom:4px">${ex.word}</div>
+          <div style="font-size:14px;color:#888;margin-bottom:14px">${ex.question}</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${opts}</div>
+        `;
+      }
+
+      if (ex.type === 'syllable') {
+        const slots = ex.syllables.map((s, i) => {
+          const pick = state.syllablePicks[i];
+          return `<div style="width:72px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+            border:${state.isCorrect!==null?(state.isCorrect?'3px solid #77DD77':'3px solid #FF6B6B'):'3px dashed #ccc'};
+            background:${state.isCorrect!==null?(state.isCorrect?'#E0FFE0':'#FFE0E0'):pick?'#FFF3CD':'#f9f9f9'};
+            font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;color:#333">
+            ${state.isCorrect ? s : (pick || '___')}</div>`;
+        }).join('');
+
+        const opts = state.shuffledSyllables.map((syl, i) => {
+          const used = state.syllablePicks.includes(syl);
+          return `<button onclick="pickSyllable('${syl}')" ${state.isCorrect !== null || used ? 'disabled' : ''}
+            style="padding:8px 18px;border-radius:12px;border:2px solid #ddd;
+            background:${used?'#eee':'#fff'};font-size:18px;font-weight:700;
+            font-family:'Fredoka',sans-serif;opacity:${used?0.4:1};color:#333;cursor:${state.isCorrect!==null?'default':'pointer'}">${syl}</button>`;
+        }).join('');
+
+        return `
+          <div style="font-size:52px;margin-bottom:6px">${ex.img}</div>
+          <div style="display:flex;justify-content:center;gap:8px;margin-bottom:14px;min-height:48px">${slots}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${opts}</div>
+        `;
+      }
+
+      if (ex.type === 'match') {
+        const opts = ex.options.map((opt, i) => {
+          let border = '3px solid #eee', bg = '#fff';
+          if (state.selected === opt) { border = state.isCorrect ? '3px solid #77DD77' : '3px solid #FF6B6B'; bg = state.isCorrect ? '#E0FFE0' : '#FFE0E0'; }
+          return `<button onclick="answer('${opt}','${ex.correct}')" ${state.isCorrect !== null ? 'disabled' : ''}
+            style="width:72px;height:72px;border-radius:16px;font-size:36px;border:${border};background:${bg};
+            box-shadow:0 2px 6px rgba(0,0,0,0.06);cursor:${state.isCorrect!==null?'default':'pointer'}">${opt}</button>`;
+        }).join('');
+
+        return `
+          <div style="font-family:'Fredoka',sans-serif;font-size:32px;font-weight:800;color:#444;letter-spacing:3px;margin-bottom:6px">${ex.word}</div>
+          <div style="font-size:13px;color:#888;margin-bottom:14px">¿Cuál dibujo es?</div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">${opts}</div>
+        `;
+      }
+
+      if (ex.type === 'sentence') {
+        const parts = ex.sentence.split('___');
+        const sentenceHtml = parts.map((p, i) => {
+          if (i < parts.length - 1) {
+            const val = state.isCorrect !== null ? (state.selected === ex.answer ? ex.answer : state.selected) : ' ? ';
+            return `${p}<span style="display:inline-block;min-width:80px;border-bottom:3px solid #FFB347;
+              color:${state.isCorrect && state.selected === ex.answer ? '#2d8a2d' : '#FFB347'};
+              font-weight:800;font-family:'Fredoka',sans-serif">${val}</span>`;
+          }
+          return p;
+        }).join('');
+
+        const opts = ex.options.map(opt => {
+          let border = '3px solid #ddd', bg = '#fff';
+          if (state.selected === opt) { border = state.isCorrect ? '3px solid #77DD77' : '3px solid #FF6B6B'; bg = state.isCorrect ? '#E0FFE0' : '#FFE0E0'; }
+          return `<button class="option-btn" onclick="answer('${opt}','${ex.answer}')" ${state.isCorrect !== null ? 'disabled' : ''}
+            style="padding:10px 18px;border-radius:14px;font-size:16px;font-weight:700;border:${border};background:${bg};color:#333">${opt}</button>`;
+        }).join('');
+
+        return `
+          <div style="font-size:48px;margin-bottom:6px">${ex.img}</div>
+          <div style="font-size:18px;color:#444;margin-bottom:14px;line-height:1.6;font-weight:600;
+            background:#fff;padding:10px 16px;border-radius:14px;border:2px solid #eee">${sentenceHtml}</div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${opts}</div>
+        `;
+      }
+      return '';
+    }
+
+    function renderMathExercise(ex) {
+      const c1 = COLORS_MAP[ex.c1], c2 = COLORS_MAP[ex.c2];
+      const dots1 = Array(ex.a).fill(c1.emoji).map(e => `<span style="font-size:18px">${e}</span>`).join('');
+      const dots2 = Array(ex.b).fill(c2.emoji).map(e => `<span style="font-size:18px">${e}</span>`).join('');
+
+      const opts = ex.options.map((opt, i) => {
+        let border = '3px solid #ddd', bg = '#fff', shadow = '0 2px 6px rgba(0,0,0,0.06)';
+        if (state.selected === opt) {
+          border = state.isCorrect ? '3px solid #77DD77' : '3px solid #FF6B6B';
+          bg = state.isCorrect ? '#E0FFE0' : '#FFE0E0';
+          if (state.isCorrect) shadow = '0 3px 10px #77DD7760';
+        }
+        return `<button onclick="answer(${opt},${ex.answer})" ${state.isCorrect !== null ? 'disabled' : ''}
+          style="width:60px;height:60px;border-radius:16px;font-size:24px;font-weight:800;
+          font-family:'Fredoka',sans-serif;border:${border};background:${bg};color:#333;
+          box-shadow:${shadow};cursor:${state.isCorrect!==null?'default':'pointer'}">${opt}</button>`;
+      }).join('');
+
+      return `
+        <div style="background:#fafafa;border-radius:18px;padding:16px;margin-bottom:14px;border:2px solid #eee">
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap">
+            <div style="display:flex;flex-wrap:wrap;gap:3px;justify-content:center;padding:6px 10px;
+              background:${c1.bg};border-radius:12px;border:2px solid ${c1.color}40;max-width:120px">${dots1}</div>
+            <div style="font-size:28px;font-weight:900;color:${ex.isAdd?'#77DD77':'#FF6B6B'};
+              font-family:'Fredoka',sans-serif;width:32px;text-align:center">${ex.isAdd?'+':'−'}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:3px;justify-content:center;padding:6px 10px;
+              background:${c2.bg};border-radius:12px;border:2px solid ${c2.color}40;max-width:120px">${dots2}</div>
+            <div style="font-size:28px;font-weight:900;color:#333;font-family:'Fredoka',sans-serif;width:24px">=</div>
+            <div style="font-size:24px;font-weight:900;font-family:'Fredoka',sans-serif;
+              color:${state.isCorrect?'#2d8a2d':'#999'};
+              background:${state.isCorrect?'#E0FFE0':'#fff'};
+              border:${state.isCorrect?'3px solid #77DD77':'3px dashed #ccc'};
+              border-radius:12px;width:46px;height:46px;display:flex;align-items:center;justify-content:center">
+              ${state.isCorrect ? ex.answer : '?'}
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:22px;font-family:'Fredoka',sans-serif;font-weight:800;color:#555">
+            <span style="color:${c1.color}">${ex.a}</span>
+            <span style="color:${ex.isAdd?'#77DD77':'#FF6B6B'};margin:0 6px">${ex.isAdd?'+':'−'}</span>
+            <span style="color:${c2.color}">${ex.b}</span>
+            <span style="margin:0 6px">=</span>
+            <span style="color:${state.isCorrect?'#2d8a2d':'#999'}">${state.isCorrect ? ex.answer : '?'}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${opts}</div>
+      `;
+    }
+
+    function renderResults() {
+      const levels = state.moduleType === 'reading' ? READING_LEVELS : MATH_LEVELS;
+      const levelKeys = Object.keys(levels);
+      const levelKey = levelKeys[state.currentLevel];
+      const levelData = levels[levelKey];
+      const pct = state.total > 0 ? Math.round((state.correct / state.total) * 100) : 0;
+      const passed = pct >= MASTERY * 100;
+      const guide = CHARACTERS[passed ? 3 : 2];
+
+      return `
+        <div style="text-align:center;padding:24px;animation:bounceIn 0.5s">
+          ${renderSuperThing(guide, 70)}
+          <h2 style="font-family:'Fredoka',sans-serif;font-size:26px;margin-top:12px;
+            color:${passed?'#77DD77':'#FFB347'}">
+            ${passed ? '🎉 ¡Nivel Dominado!' : '💪 ¡Sigue Practicando!'}
+          </h2>
+          <div class="card" style="max-width:280px;margin:12px auto;border:2px solid ${passed?'#77DD77':'#FFB347'}">
+            <div style="font-size:42px;font-family:'Fredoka',sans-serif;font-weight:800;color:${passed?'#2d8a2d':'#e6930a'}">${pct}%</div>
+            <div style="font-size:14px;color:#888;margin-top:4px">${state.correct} de ${state.total} correctas</div>
+            <div class="progress-bar-track" style="margin-top:8px">
+              <div class="progress-bar-fill" style="width:${pct}%;background:${passed?'linear-gradient(90deg,#77DD77,#2d8a2d)':'linear-gradient(90deg,#FFB347,#e6930a)'}"></div>
+            </div>
+            <div style="font-size:11px;color:#aaa;margin-top:6px">Necesitas 80% para avanzar</div>
+          </div>
+          <div style="background:${passed?'#E0FFE0':'#FFF0D6'};border-radius:12px;padding:8px 16px;
+            font-size:13px;color:${passed?'#2d8a2d':'#996600'};margin:12px auto;max-width:300px;font-weight:600">
+            ${passed
+              ? `🌟 ¡Excelente dominio de "${levelData.name}"! Avanzas al siguiente nivel.`
+              : '📖 Método Kumon: la repetición construye maestría. ¡Inténtalo de nuevo!'}
+          </div>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:16px">
+            ${!passed ? `<button class="action-btn" onclick="retryLevel()" style="background:#FFB347">🔄 Repetir</button>` : ''}
+            <button class="action-btn" onclick="afterResults(${passed})" style="background:${passed?'#77DD77':'#7EC8E3'}">
+              ${passed ? '⬆️ Siguiente Nivel' : '🏠 Menú'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ===== ACTIONS =====
+    function render() {
+      const app = document.getElementById('app');
+      if (state.screen === 'home') app.innerHTML = renderHome();
+      else if (state.screen === 'module') app.innerHTML = renderModuleSelect();
+      else if (state.screen === 'example') app.innerHTML = renderExample();
+      else if (state.screen === 'exercise') app.innerHTML = renderExercise();
+      else if (state.screen === 'results') app.innerHTML = renderResults();
+    }
+
+    function goHome() { clearInterval(timerInterval); state.screen = 'home'; render(); }
+
+    function startModule(type) {
+      state.moduleType = type;
+      state.screen = 'module';
+      render();
+    }
+
+    function selectLevel(i) { state.currentLevel = i; render(); }
+
+    function backToModule() {
+      clearInterval(timerInterval);
+      state.timerRunning = false;
+      state.screen = 'module';
+      render();
+    }
+
+    function startPlaying() {
+      state.showExample = true;
+      state.exerciseIdx = 0;
+      state.correct = 0;
+      state.total = 0;
+      state.selected = null;
+      state.isCorrect = null;
+      state.seconds = 0;
+      state.done = false;
+      state.syllablePicks = [];
+      state.screen = 'example';
+
+      const levels = state.moduleType === 'reading' ? READING_LEVELS : MATH_LEVELS;
+      const levelKey = Object.keys(levels)[state.currentLevel];
+
+      if (state.moduleType === 'math') {
+        state.exercises = genMathExercises(levelKey);
+      } else {
+        state.exercises = READING_DATA[levelKey]?.exercises || [];
+      }
+
+      // Prepare syllable shuffles if needed
+      if (state.exercises.length > 0 && state.exercises[0].type === 'syllable') {
+        const ex = state.exercises[0];
+        state.shuffledSyllables = shuffle([...ex.syllables, ...ex.distractors]);
+      }
+
+      render();
+    }
+
+    function startExercises() {
+      state.screen = 'exercise';
+      state.timerRunning = true;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => { state.seconds++; render(); }, 1000);
+
+      // Prepare first syllable exercise if needed
+      const ex = state.exercises[0];
+      if (ex && ex.type === 'syllable') {
+        state.shuffledSyllables = shuffle([...ex.syllables, ...ex.distractors]);
+        state.syllablePicks = [];
+      }
+
+      render();
+    }
+
+    function answer(selected, correct) {
+      if (state.isCorrect !== null) return;
+      // Handle both string and number comparisons
+      const sel = typeof correct === 'number' ? Number(selected) : String(selected);
+      const cor = typeof correct === 'number' ? Number(correct) : String(correct);
+
+      state.selected = sel;
+      state.total++;
+      if (sel === cor) {
+        state.isCorrect = true;
+        state.correct++;
+      } else {
+        state.isCorrect = false;
+      }
+      render();
+
+      const delay = state.isCorrect ? 800 : 1200;
+      setTimeout(() => {
+        if (state.exerciseIdx < state.exercises.length - 1) {
+          state.exerciseIdx++;
+          state.selected = null;
+          state.isCorrect = null;
+          state.syllablePicks = [];
+
+          // Prepare next syllable exercise
+          const nextEx = state.exercises[state.exerciseIdx];
+          if (nextEx && nextEx.type === 'syllable') {
+            state.shuffledSyllables = shuffle([...nextEx.syllables, ...nextEx.distractors]);
+          }
+        } else {
+          clearInterval(timerInterval);
+          state.timerRunning = false;
+          state.screen = 'results';
+        }
+        render();
+      }, delay);
+    }
+
+    function pickSyllable(syl) {
+      if (state.isCorrect !== null) return;
+      const ex = state.exercises[state.exerciseIdx];
+      state.syllablePicks = [...state.syllablePicks, syl];
+
+      if (state.syllablePicks.length === ex.syllables.length) {
+        const word = state.syllablePicks.join('');
+        answer(word, ex.word);
+        state.syllablePicks = [];
+      } else {
+        render();
+      }
+    }
+
+    function retryLevel() {
+      startPlaying();
+    }
+
+    function afterResults(passed) {
+      if (passed) {
+        const levels = state.moduleType === 'reading' ? READING_LEVELS : MATH_LEVELS;
+        const levelKeys = Object.keys(levels);
+        const levelKey = levelKeys[state.currentLevel];
+
+        if (!state.completedLevels[state.moduleType].includes(levelKey)) {
+          state.completedLevels[state.moduleType].push(levelKey);
+        }
+        if (state.currentLevel < levelKeys.length - 1) {
+          state.currentLevel++;
+        }
+        state.screen = 'module';
+      } else {
+        state.screen = 'module';
+      }
+      render();
+    }
+
+    // ===== INIT =====
+    render();
+  </script>
+</body>
+</html>
